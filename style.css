@@ -5,6 +5,12 @@ a{color:var(--acc)}header.top{background:#26283c;color:#fff}header.top .in{max-w
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em}.logo img{width:44px;height:44px;border-radius:50%;border:2px solid #f0c850}.logo .y{color:#f0c850}.logo .r{color:#fff}
 .good{color:#cd1e1e!important;font-weight:900}.tile.goodt{border:2px solid #cd1e1e;background:#fff5f5}.tile.goodt .v{color:#cd1e1e}
 .od{font-size:13px;color:#64646e;font-weight:700;margin-left:6px;white-space:nowrap}.oddsinfo{font-size:13px;color:#64646e;margin:6px 0}
+.kcards{display:grid;gap:10px}.kcard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kn{flex:0 0 46px;height:46px;border-radius:50%;background:#5a5a6e;color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.kname{font-weight:900;font-size:18px}.kpop{font-size:13px;color:var(--sub);font-weight:700;margin-left:8px}.tags{margin-top:4px}
+.tag{display:inline-block;background:#f1efe9;border:1px solid var(--line);border-radius:14px;padding:1px 10px;margin:3px 6px 0 0;font-size:13px;font-weight:700}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.kd{background:var(--card);border:1px solid var(--line);border-top:4px solid #8c8c96;border-radius:10px;padding:10px 12px}
+.kd.gd{border-top-color:#1c468c}.kl{font-weight:900;font-size:15px;line-height:1.5}.kl .x{color:var(--sub)}.ks{font-size:13px;color:var(--sub);margin-top:4px}.ks .z{color:#cd1e1e;font-weight:900;font-size:16px}
 .kill{background:#f6f5f1;border-left:4px solid #8c8c96;border-radius:8px;padding:8px 14px;margin:6px 0;font-size:15px}.kill b{color:var(--ink)}.kill .z{color:#cd1e1e;font-weight:900}.hl{color:#cd1e1e;font-weight:900}.hlb{color:#1c468c;font-weight:900}
 nav a{color:#e8e8f0;text-decoration:none;margin-left:16px;font-size:15px;font-weight:700}nav a:hover{color:#f0c850}
 main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
