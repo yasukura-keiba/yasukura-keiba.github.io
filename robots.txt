@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yasukura-keiba.github.io/sitemap.xml
