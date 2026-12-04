@@ -1,0 +1,23 @@
+name: odds
+on:
+  schedule:
+    # JST 6:00〜8:30（金土日のUTC21〜23時）と JST 9:00〜16:30（土日月のUTC0〜7時）に30分ごと
+    - cron: '*/30 21-23 * * 5,6,0'
+    - cron: '*/30 0-7 * * 6,0,1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 odds_fetch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A odds || true
+          git diff --cached --quiet || (git commit -m "odds update" && git push)
