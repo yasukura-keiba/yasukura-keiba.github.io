@@ -2,7 +2,9 @@
 :root{--bg:#faf8f3;--ink:#1c1c22;--sub:#64646e;--card:#fff;--line:#e1dcd2;--acc:#1c468c;--red:#cd1e1e;--gold:#d4a017}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
 a{color:var(--acc)}header.top{background:#26283c;color:#fff}header.top .in{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em}.logo span{color:#f0c850}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em}.logo img{width:44px;height:44px;border-radius:50%;border:2px solid #f0c850}.logo .y{color:#f0c850}.logo .r{color:#fff}
+.good{color:#cd1e1e!important;font-weight:900}.tile.goodt{border:2px solid #cd1e1e;background:#fff5f5}.tile.goodt .v{color:#cd1e1e}
+.kill{background:#f4f4f6;border-left:5px solid #5a5a6e;border-radius:8px;padding:10px 14px;margin:8px 0}.kill b{color:#c82828}.hl{color:#cd1e1e;font-weight:900}.hlb{color:#1c468c;font-weight:900}
 nav a{color:#e8e8f0;text-decoration:none;margin-left:16px;font-size:15px;font-weight:700}nav a:hover{color:#f0c850}
 main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:26px;margin:8px 0 4px}h2{font-size:21px;margin:34px 0 12px;padding-left:10px;border-left:6px solid var(--acc)}
