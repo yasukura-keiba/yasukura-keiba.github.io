@@ -5,6 +5,7 @@ a{color:var(--acc)}header.top{background:#26283c;color:#fff}header.top .in{max-w
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em}.logo img{width:44px;height:44px;border-radius:50%;border:2px solid #f0c850}.logo .y{color:#f0c850}.logo .r{color:#fff}
 .good{color:#cd1e1e!important;font-weight:900}.tile.goodt{border:2px solid #cd1e1e;background:#fff5f5}.tile.goodt .v{color:#cd1e1e}
 .od{font-size:13px;color:#64646e;font-weight:700;margin-left:6px;white-space:nowrap}.oddsinfo{font-size:13px;color:#64646e;margin:6px 0}
+.gb{display:inline-block;color:#fff;font-weight:900;font-size:.75em;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:middle;line-height:1.6}.g1{background:#1c5ac8}.g2{background:#cd1e1e}.g3{background:#1e8c46}
 .kcards{display:grid;gap:10px}.kcard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .kn{flex:0 0 46px;height:46px;border-radius:50%;background:#5a5a6e;color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
 .kname{font-weight:900;font-size:18px}.kpop{font-size:13px;color:var(--sub);font-weight:700;margin-left:8px}.tags{margin-top:4px}
