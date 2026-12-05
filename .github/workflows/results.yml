@@ -1,0 +1,26 @@
+name: results
+on:
+  schedule:
+    # JST 10:00〜17:45（土日月のUTC1〜8時）に15分ごと、確定したレース結果を取得
+    - cron: '*/15 1-8 * * 6,0,1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-push
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 results_fetch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A results || true
+          git diff --cached --quiet && exit 0
+          git commit -m "results update"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
