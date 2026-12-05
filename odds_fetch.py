@@ -30,13 +30,16 @@ def main():
             for tr in s[s.find('<tbody'):s.find('</tbody>')].split('<tr>')[1:]:
                 n = re.search(r'<td class="num">(\d+)', tr); o = re.search(r'<td class="odds_tan[^"]*">(?:<[^>]+>)*\s*([\d.]+)', tr)
                 w = re.search(r'<td class="h_weight">\s*([^<]*?)\s*</td>', tr)
-                if n: r[n.group(1)] = [float(o.group(1)) if o else None, 0, (w.group(1).strip() if w else '')]
+                fk = re.search(r'class="min">([\d.]+)<.*?class="max">([\d.]+)<', tr, re.S)
+                if n: r[n.group(1)] = [float(o.group(1)) if o else None, 0, (w.group(1).strip() if w else ''), [float(fk.group(1)), float(fk.group(2))] if fk else None]
             ods = sorted([(x[0], k) for k, x in r.items() if x[0]])
             for i, (_, k) in enumerate(ods): r[k][1] = i + 1
             out['races'][v][str(int(rno))] = r
         print(v, len(links), 'races')
     os.makedirs('odds', exist_ok=True)
     json.dump(out, open(f'odds/{DAY}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    # 時系列の分析用（前日→当日のオッズの動き）に毎回のスナップショットを追記
+    with open(f'odds/hist_{DAY}.jsonl', 'a') as fh: fh.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
 if __name__ == '__main__':
