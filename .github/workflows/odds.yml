@@ -4,6 +4,8 @@ on:
     # JST 6:00〜8:30（金土日のUTC21〜23時）と JST 9:00〜16:30（土日月のUTC0〜7時）に30分ごと
     - cron: '*/30 21-23 * * 5,6,0'
     - cron: '*/30 0-7 * * 6,0,1'
+    # 前日発売のオッズ（JST 17:00〜23:00 の金土日、1時間ごと）
+    - cron: '0 8-14 * * 5,6,0'
   workflow_dispatch:
 permissions:
   contents: write
