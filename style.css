@@ -21,6 +21,20 @@ a{color:var(--acc)}header.top{background:#26283c;color:#fff}header.top .in{max-w
 .zt{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}.zt summary{cursor:pointer;font-weight:900;font-size:14px;color:var(--acc);list-style:none}.zt summary::-webkit-details-marker{display:none}.zt summary::before{content:'▶ ';font-size:11px}.zt[open] summary::before{content:'▼ '}
 .zt img{display:block;width:100%;height:auto;margin-top:8px;border-radius:8px;border:1px solid var(--line)}.ztn,.ztbtn{display:inline-block;margin-top:8px;font-size:13px;font-weight:900;background:#41c9b4;color:#fff!important;text-decoration:none;border-radius:16px;padding:4px 14px}
 .lres{font-size:14px;margin-bottom:6px;padding:4px 8px;background:var(--th);border-radius:6px}
+.hero{background:linear-gradient(135deg,#26283c,#3a3d5c);color:#fff;border-radius:16px;padding:20px 20px 16px;margin:6px 0 18px}.hero h1{color:#fff;margin:6px 0 2px;font-size:28px}.hero .hs{color:#cfd0dc;font-size:14px}.hero .hg :root{--zebra:#faf8f2}:root[data-theme=dark]{--zebra:#22232c}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--zebra:#22232c}}
+body{font-size:16px}.lead{font-size:15px;line-height:1.7}main{max-width:1000px}
+tr:nth-child(even) td{background:var(--zebra)}
+nav a.on{color:#f0c850;border-bottom:2px solid #f0c850;padding-bottom:2px}
+.lnk{transition:box-shadow .15s,transform .15s}.lnk:hover{box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px)}
+.lnk.main{border-left:6px solid #f0c850;padding:16px 18px}.lnk.main b{font-size:19px}.lnk.main span{font-size:14px;line-height:1.7}
+h2{font-size:20px;margin:32px 0 12px}.tile .k{font-size:13px}.tile .s{font-size:12px}
+.gb{font-size:15px;margin-left:0}
+.hp{list-style:none;padding:0;margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.hp li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.5}.hero .hn{font-size:11px;color:#a8a9b8;margin-top:6px}
+.jcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jh{font-weight:900;font-size:16px;padding:8px 12px;border-radius:10px 10px 0 0;color:#fff}.jh small{display:block;font-size:11px;font-weight:700;opacity:.85}.jh.kesh{background:#4a4c5e}.jh.dang{background:#c9631d}
+.ecard{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-top:0;padding:10px 12px}.ecard:last-child{border-radius:0 0 10px 10px}.en{flex:0 0 36px;height:36px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}.ecard.k .en{background:#4a4c5e}.ecard.d .en{background:#c9631d}
+.ename{font-weight:900;font-size:16px}.tg{display:inline-block;border-radius:12px;padding:1px 9px;margin:4px 5px 0 0;font-size:12px;font-weight:700}.tg.m{background:rgba(205,30,30,.1);color:var(--red)}.tg.p{background:rgba(28,70,140,.1);color:var(--acc)}
+.fold{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px}.fold>summary{cursor:pointer;font-weight:900;font-size:16px;padding:8px 0}.fold .kgrid,.fold .tw{margin-top:6px}
+.jk,.jd,.jg{font-weight:900;font-size:12px;border-radius:8px;padding:1px 8px;color:#fff}.jk{background:#4a4c5e}.jd{background:#c9631d}.jg{background:#1c5ac8}
 .gb{margin-left:0;margin-right:4px}
 .vchip{display:inline-block;color:#fff;font-weight:900;border-radius:6px;padding:2px 12px;font-size:14px}
 .cfbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin:12px 0 4px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
@@ -79,6 +93,7 @@ td .dv{font-size:12px;color:var(--sub)}.vchip,.conf{white-space:nowrap}
  .race .hd{font-size:12.5px;gap:6px;padding:7px 10px}.race .hd b{font-size:18px}.race .bd{padding:9px 11px}.hm{font-size:17px}.short,.marks,.bets{font-size:13px}.od{font-size:12px}
  .kgrid{grid-template-columns:repeat(2,1fr);gap:6px}.kd{padding:8px}.kl{font-size:13.5px}.ks{font-size:12px}.kname{font-size:16px}.kn{flex-basis:40px;height:40px;font-size:19px}
  .cfbar{justify-content:space-between;gap:4px}.cfbar span{font-size:11px;margin-right:0}.cfbar button{padding:3px 10px;font-size:13px}
+ .jcols{grid-template-columns:1fr}.hero h1{font-size:22px}.hp{grid-template-columns:1fr}
  .tiles.two{grid-template-columns:1fr 1fr}.tiles.two .s{font-size:11px}
  .cards{grid-template-columns:1fr;gap:8px}.lnk{padding:12px}.jt{display:block;margin:4px 0 0}
 }
