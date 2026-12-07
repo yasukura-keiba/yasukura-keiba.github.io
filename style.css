@@ -119,6 +119,14 @@ td .dv{font-size:12px;color:var(--sub)}.vchip,.conf{white-space:nowrap}
 .owin{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}.ow{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .oy{color:var(--sub);font-weight:700}.op{font-size:12px;color:var(--sub)}.op.hi{color:var(--red);font-weight:700}
 @media(max-width:600px){.otiles{grid-template-columns:1fr 1fr}.otv{font-size:21px}.ocats,.owin{grid-template-columns:1fr}.fd{grid-template-columns:24px 1fr}.fd .ftx{grid-column:1/-1}.fbig{font-size:26px}.fd.top .fbig{font-size:38px}.orow{grid-template-columns:78px 1fr 36px 66px;font-size:12px}}
+.pays{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.prow{display:grid;grid-template-columns:52px 1fr 70px 96px 82px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.prow.ph{font-size:11px;color:var(--sub);font-weight:700;padding:2px 0}.prow.ph span:nth-child(n+3){text-align:right}.prow.pscale{border-bottom:0;padding:0 0 4px}.prow.ph .pg{background:none}.pl{font-weight:900}
+.pg{position:relative;height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:7px}.pg i{position:absolute;top:3px;bottom:3px;background:#4f72a8;opacity:.55;border-radius:4px}
+.pdot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:2px solid var(--card)}.pdot.av{background:#c9631d}.pdot.md{background:#1f2f55}
+.lead .pdot{position:static;display:inline-block;margin:0 3px;vertical-align:-1px;border:0}
+.pv{text-align:right;font-variant-numeric:tabular-nums}.pa{font-weight:900;color:#c9631d}.pa small{display:block;font-size:11px;color:var(--ink);font-weight:700}.px{color:var(--red);font-weight:700}
+.pscale .pg{background:none;height:14px}.pscale em{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--sub);font-style:normal;white-space:nowrap}
+@media(max-width:600px){.prow{grid-template-columns:40px 1fr 60px 64px;font-size:12px;gap:5px}.prow>span:nth-child(3){display:none}.prow.ph span:nth-child(3){display:none}.pa small{font-size:10px}}
 /* 2026-12-08 表は行ごとに色の濃淡（縞模様）をはっきり */
 th{font-size:12.5px;letter-spacing:.02em}td{border-top:0}
 tr:nth-child(even) td{background:var(--card)!important}tr:nth-child(odd) td{background:var(--zebra2)!important}
