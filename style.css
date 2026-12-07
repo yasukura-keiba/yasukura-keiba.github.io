@@ -101,24 +101,14 @@ td .dv{font-size:12px;color:var(--sub)}.vchip,.conf{white-space:nowrap}
 }
 
 
-/* 2026-12-08 地方重賞：概要タイル・発見・棒グラフ・勝ち馬 */
-.otiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}.ot{background:#fff;color:#1c1c22;border-radius:10px;padding:8px 10px}.ot.on{background:#f6ecd2}
-.otl{font-size:12px;color:#6b6450;font-weight:700}.otv{font-size:24px;font-weight:900;color:#1f2f55;letter-spacing:.01em;line-height:1.25}.ot.on .otv{color:#8a6416}.ots{font-size:11px;color:#6b6b74}
-.finds{display:grid;gap:10px;margin:8px 0 18px}.fd{display:grid;grid-template-columns:28px 150px 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.fd.top{grid-template-columns:28px 1fr;background:color-mix(in srgb,#d4a017 16%,var(--card))}.fd.top .ftx{grid-column:1/-1}
-.fn{width:24px;height:24px;border-radius:50%;background:#1f2f55;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}.fd.top .fn{background:#8a6416}
-.fbig{font-size:30px;font-weight:900;color:var(--acc);letter-spacing:.01em;line-height:1.1}.fd.top .fbig{font-size:46px;color:#8a6416}
-.ftx b{display:block;font-size:16px}.ftx span{font-size:12.5px;color:var(--sub)}
-.ocats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.oc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.och{font-weight:900;font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}.och small{font-size:10.5px;color:var(--sub);font-weight:400}
-.orow{display:grid;grid-template-columns:92px 1fr 40px 74px;gap:6px;align-items:center;font-size:13px;padding:2px 0}.orl{font-weight:700}
-.obar{position:relative;height:10px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:5px;overflow:visible}.obar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.obar i.hi{background:#c39a2e}.obar i.md{background:#4f72a8}.obar i.lo{background:#bdb7aa}.obar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
-.orr{font-weight:900;text-align:right}.orr.hi{color:#a77d14}.orr.lo{color:var(--sub);font-weight:700}.orc{font-size:11.5px;color:var(--sub);text-align:right}
-.lg{display:inline-block;width:12px;height:8px;border-radius:2px;margin:0 3px 0 6px}.lg.hi{background:#c39a2e}.lg.md{background:#4f72a8}.lg.lo{background:#bdb7aa}
-.owin{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}.ow{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.oy{color:var(--sub);font-weight:700}.op{font-size:12px;color:var(--sub)}.op.hi{color:var(--red);font-weight:700}
-@media(max-width:600px){.otiles{grid-template-columns:1fr 1fr}.otv{font-size:21px}.ocats,.owin{grid-template-columns:1fr}.fd{grid-template-columns:24px 1fr}.fd .ftx{grid-column:1/-1}.fbig{font-size:26px}.fd.top .fbig{font-size:38px}.orow{grid-template-columns:78px 1fr 36px 66px;font-size:12px}}
+/* 2026-12-08 地方重賞（独自）：データから見えること・条件表・過去N年 */
+.seen{list-style:none;counter-reset:sn;padding:0;margin:8px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.seen li{counter-increment:sn;display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.seen li:first-child{border-top:0}
+.seen li:before{content:counter(sn);flex:0 0 22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.seen .st{flex:1;font-weight:700;font-size:15px}.seen .sr{font-size:13px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ctab table{font-size:13px}
+table.past td.py{font-weight:900;background:var(--card)!important;border-right:1px solid var(--line)}table.past tr.pfirst td{border-top:2px solid var(--line)}
+@media(max-width:600px){.ctabs{grid-template-columns:1fr}.seen .st{font-size:14px}.seen li{flex-wrap:wrap}.seen .sr{width:100%;padding-left:32px}}
 .pays{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.prow{display:grid;grid-template-columns:52px 1fr 70px 96px 82px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .prow.ph{font-size:11px;color:var(--sub);font-weight:700;padding:2px 0}.prow.ph span:nth-child(n+3){text-align:right}.prow.pscale{border-bottom:0;padding:0 0 4px}.prow.ph .pg{background:none}.pl{font-weight:900}
 .pg{position:relative;height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:7px}.pg i{position:absolute;top:3px;bottom:3px;background:#4f72a8;opacity:.55;border-radius:4px}
