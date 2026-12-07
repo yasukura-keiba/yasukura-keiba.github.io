@@ -1,26 +1,37 @@
 name: results
 on:
   schedule:
-    # 毎日 JST 10:00〜21:45（UTC1〜12時）に15分ごと。中央は開催日のみ、地方は12/7〜
-    - cron: '*/15 1-12 * * *'
+    # JST 10:00〜21:40 に起動。1回の実行の中で5分ごとに結果を取りにいく（GitHubの定期起動は遅れやすいため）
+    - cron: '*/20 1-12 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: data-push
+  group: results-loop
+  cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 results_fetch.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A results || true
-          git diff --cached --quiet && exit 0
-          git commit -m "results update"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          start=$(date +%s)
+          while :; do
+            hm=$(TZ=Asia/Tokyo date +%H%M)
+            if [ "$hm" -lt 0955 ] || [ "$hm" -gt 2215 ]; then echo "time over $hm"; break; fi
+            if [ $(( $(date +%s) - start )) -gt 20400 ]; then echo "run limit"; break; fi
+            git pull --rebase -q || true
+            python3 results_fetch.py || true
+            git add -A results || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "results update"
+              for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            fi
+            sleep 300
+          done
