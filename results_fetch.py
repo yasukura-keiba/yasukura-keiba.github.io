@@ -1,7 +1,7 @@
 """JRA公式から当日の確定したレース結果（着順・払戻）を取り、results/YYYYMMDD.json に保存する
-GitHub Actions で15分ごとに実行。取得済みのレースは取り直さない。アクセスは2秒間隔。
+GitHub Actions で15分ごとに実行。地方（keiba.go.jp）は results/nar-YYYYMMDD.json（2026-12-07〜）。取得済みのレースは取り直さない。アクセスは2秒間隔。
 """
-import re, os, json, time, datetime, urllib.request, urllib.parse
+import re, os, json, time, html, datetime, urllib.request, urllib.parse
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 DAY = os.environ.get('DAY') or datetime.datetime.now(JST).strftime('%Y%m%d')
@@ -67,5 +67,69 @@ def main():
     print({v: len(x) for v, x in out['races'].items()})
 
 
+# ---- 地方（keiba.go.jp の競走成績）2026-12-07 追加 ----
+NAR_BABA = {'3': '帯広', '10': '盛岡', '11': '水沢', '18': '浦和', '19': '船橋', '20': '大井', '21': '川崎', '22': '金沢', '23': '笠松',
+            '24': '名古屋', '27': '園田', '28': '姫路', '31': '高知', '32': '佐賀', '36': '門別'}
+NAR_BASE = 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/'
+
+
+def nar_get(path):
+    time.sleep(1.5)
+    r = urllib.request.Request(NAR_BASE + path, headers={'User-Agent': 'Mozilla/5.0 (yasukura-keiba results fetch)'})
+    return urllib.request.urlopen(r, timeout=30).read().decode('utf-8', 'ignore')
+
+
+def nar_parse(s):
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', '', s, flags=re.S)
+    t = html.unescape(re.sub(r'<[^>]+>', '|', t)); t = re.sub(r'\s+', ' ', t); t = re.sub(r'(\|\s*)+', '|', t)
+    if '払戻金' not in t: return None
+    a0 = t.find('人気|単勝|オッズ|')
+    if a0 < 0: return None
+    body = t[a0 + len('人気|単勝|オッズ|'):t.find('|払戻金|', a0)]
+    rows = []
+    for p in re.split(r'\|(?=(?:\d{1,2}|取消|除外|中止)\|\d \|\d{1,2}\|)', '|' + body):
+        tk = [x.strip() for x in p.strip('|').split('|')]
+        if len(tk) < 10 or not tk[2].isdigit(): continue
+        try: pop = int(tk[-2])
+        except Exception: pop = 0
+        rows.append([int(tk[0]) if tk[0].isdigit() else 0, int(tk[2]), pop])
+    if not rows or not any(r[0] for r in rows): return None
+    p0 = t.find('|払戻金|', a0); pay = t[p0:]
+    KEYS = ('単勝', '複勝', '枠連複', '枠連単', '馬連複', '馬連単', 'ワイド', '三連複', '三連単')
+
+    def grab(key, n):
+        m = re.search(r'\|' + key + r'\|(.*?)(?=\|(?:' + '|'.join(k for k in KEYS if k != key) + r')\||$)', pay)
+        out = []
+        if m:
+            for c, y in re.findall(r'([\d]+(?:-[\d]+)*)\|([\d,]+)円', m.group(1)):
+                nums = [int(x) for x in c.split('-')]
+                if len(nums) == n: out.append([nums, int(y.replace(',', ''))])
+        return out
+    top = [r[1] for r in sorted([r for r in rows if r[0]], key=lambda r: r[0])[:3]]
+    return dict(top=top, pop={str(r[1]): r[2] for r in rows}, tan=grab('単勝', 1), fuku=grab('複勝', 1), wide=grab('ワイド', 2),
+                umaren=grab('馬連複', 2), umatan=grab('馬連単', 2), sanpuku=grab('三連複', 3))
+
+
+def nar_main():
+    fp = f'results/nar-{DAY}.json'
+    out = json.load(open(fp)) if os.path.exists(fp) else {'date': DAY, 'races': {}}
+    top = nar_get('TodayRaceInfoTop')
+    ds = f'{DAY[:4]}%2F{DAY[4:6]}%2F{DAY[6:]}'
+    links = sorted(set(re.findall(r'RaceMarkTable\?k_raceDate=' + ds + r'&(?:amp;)?k_babaCode=(\d+)&(?:amp;)?k_raceNo=(\d+)', top)))
+    changed = False
+    for b, r in links:
+        v = NAR_BABA.get(b, b); out['races'].setdefault(v, {})
+        if r in out['races'][v]: continue
+        x = nar_parse(nar_get(f'RaceMarkTable?k_raceDate={ds}&k_babaCode={b}&k_raceNo={r}'))
+        if x: out['races'][v][r] = x; changed = True
+    out['updated'] = datetime.datetime.now(JST).strftime('%H:%M')
+    if changed:
+        os.makedirs('results', exist_ok=True); json.dump(out, open(fp, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('NAR', {v: len(x) for v, x in out['races'].items()})
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    for f in ([main, nar_main] if len(sys.argv) < 2 else [{'jra': main, 'nar': nar_main}[sys.argv[1]]]):
+        try: f()
+        except Exception as e: print('ERR', f.__name__, e)
