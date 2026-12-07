@@ -106,9 +106,16 @@ td .dv{font-size:12px;color:var(--sub)}.vchip,.conf{white-space:nowrap}
 .seen li{counter-increment:sn;display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.seen li:first-child{border-top:0}
 .seen li:before{content:counter(sn);flex:0 0 22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
 .seen .st{flex:1;font-weight:700;font-size:15px}.seen .sr{font-size:13px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ctab table{font-size:13px}
+.cgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cgh{font-weight:900;font-size:15px;margin-bottom:6px;padding-left:8px;border-left:4px solid var(--acc)}
+.cr{display:grid;grid-template-columns:96px 1fr 40px 70px;gap:8px;align-items:center;font-size:13px;padding:4px 0}.cl{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb{position:relative;display:flex;height:14px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:3px;overflow:hidden}.cb i{display:block;height:100%}
+.cb i.s1,.sw.s1{background:#d33a2c}.cb i.s2,.sw.s2{background:#e98a3a}.cb i.s3,.sw.s3{background:#f2c46b}
+.cb em{position:absolute;top:0;bottom:0;border-left:2px dotted var(--ink);opacity:.6}
+.cg.wide .cr{grid-template-columns:160px 1fr 40px 62px}.cp{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.cr.hot .cp{color:var(--red);font-weight:900}.cn{text-align:right;font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:12px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
 table.past td.py{font-weight:900;background:var(--card)!important;border-right:1px solid var(--line)}table.past tr.pfirst td{border-top:2px solid var(--line)}
-@media(max-width:600px){.ctabs{grid-template-columns:1fr}.seen .st{font-size:14px}.seen li{flex-wrap:wrap}.seen .sr{width:100%;padding-left:32px}}
+@media(max-width:600px){.cgs{grid-template-columns:1fr}.cr{grid-template-columns:84px 1fr 36px 64px;font-size:12px}.cg.wide .cr{grid-template-columns:150px 1fr 36px 58px}.seen .st{font-size:14px}.seen li{flex-wrap:wrap}.seen .sr{width:100%;padding-left:32px}}
 .pays{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.prow{display:grid;grid-template-columns:52px 1fr 70px 96px 82px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .prow.ph{font-size:11px;color:var(--sub);font-weight:700;padding:2px 0}.prow.ph span:nth-child(n+3){text-align:right}.prow.pscale{border-bottom:0;padding:0 0 4px}.prow.ph .pg{background:none}.pl{font-weight:900}
 .pg{position:relative;height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:7px}.pg i{position:absolute;top:3px;bottom:3px;background:#4f72a8;opacity:.55;border-radius:4px}
@@ -117,6 +124,8 @@ table.past td.py{font-weight:900;background:var(--card)!important;border-right:1
 .pv{text-align:right;font-variant-numeric:tabular-nums}.pa{font-weight:900;color:#c9631d}.pa small{display:block;font-size:11px;color:var(--ink);font-weight:700}.px{color:var(--red);font-weight:700}
 .pscale .pg{background:none;height:14px}.pscale em{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--sub);font-style:normal;white-space:nowrap}
 @media(max-width:600px){.prow{grid-template-columns:40px 1fr 60px 64px;font-size:12px;gap:5px}.prow>span:nth-child(3){display:none}.prow.ph span:nth-child(3){display:none}.pa small{font-size:10px}}
+/* 2026-12-08 文字の上で入力用のカーソル（I字）が出ないように */
+body{cursor:default}a,button,summary,label,[onclick]{cursor:pointer}input,textarea{cursor:text}
 /* 2026-12-08 表は行ごとに色の濃淡（縞模様）をはっきり */
 th{font-size:12.5px;letter-spacing:.02em}td{border-top:0}
 tr:nth-child(even) td{background:var(--card)!important}tr:nth-child(odd) td{background:var(--zebra2)!important}
