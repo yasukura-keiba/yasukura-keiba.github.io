@@ -132,12 +132,13 @@ table.past tr.ya td{background:var(--card)!important}table.past tr.yb td{backgro
 @media(max-width:600px){.prow{grid-template-columns:40px 1fr 60px 64px;font-size:12px;gap:5px}.prow>span:nth-child(3){display:none}.prow.ph span:nth-child(3){display:none}.pa small{font-size:10px}}
 .h1s{font-size:.5em;font-weight:700;margin-left:10px;opacity:.8}.ybox{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0}.ybox>b{display:block;font-size:13px;color:var(--acc);font-weight:900}.ybox .yh{font-size:20px;font-weight:900;margin:2px 0}.ybox .yh .conf{margin-left:8px;font-size:12px}.ybox .ys{font-size:14px;color:var(--sub)}.ybox .ym{font-size:15px;margin:4px 0 6px}.ybox a{font-weight:700;font-size:14px}.ybox>span{display:block;font-size:14px}
 /* 2026-12-08 次のレース */
-.nx{margin:12px 0 16px}.nxh{font-weight:900;font-size:16px;margin-bottom:6px}.nxh small{font-size:12px;color:var(--sub);font-weight:700;margin-left:8px}
-.nxl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.nxc{flex:0 0 156px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
-.nxb{color:#fff;font-weight:900;font-size:16px;padding:5px 10px}.nxn{font-size:13px;font-weight:700;padding:6px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nxt{font-size:20px;font-weight:900;padding:0 10px;font-variant-numeric:tabular-nums}.nxt em{font-style:normal;font-size:12px;color:var(--red);margin-left:6px;font-weight:900}
-.nxm{font-size:13px;font-weight:700;padding:4px 10px 8px;border-top:1px dashed var(--line);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nxm .conf{font-style:normal;margin-left:6px;font-size:11px}
+.lvd{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.lvd>summary{font-weight:900;font-size:16px;cursor:pointer}.lvd[open]>summary{margin-bottom:6px}
+.nx{margin:10px 0 14px}.nxh{font-weight:900;font-size:15px;margin-bottom:4px}.nxh small{font-size:11px;color:var(--sub);font-weight:700;margin-left:8px}
+.nxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.nxc{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:5px 8px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.nxt{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.nxt b{font-weight:900;margin-right:6px;font-size:14px}.nxt em{font-style:normal;font-size:11px;color:var(--red);margin-left:5px;font-weight:900}
+.nxn{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nxm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.nxl{grid-template-columns:1fr 1fr}.nxt{font-size:12px}.nxt b{font-size:13px;margin-right:4px}}
 .race{scroll-margin-top:10px}.race.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
 /* 2026-12-08 文字の上で入力用のカーソル（I字）が出ないように */
 body{cursor:default}a,button,summary,label,[onclick]{cursor:pointer}input,textarea{cursor:text}
