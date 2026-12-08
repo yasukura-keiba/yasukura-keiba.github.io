@@ -135,6 +135,14 @@ table.past tr.ya td{background:var(--card)!important}table.past tr.yb td{backgro
 b.rp{color:var(--red)}table.past tr:has(b.rp) td{font-weight:700}
 .pn1,.pn2,.pn3{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;font-weight:900;color:#1c1c22;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.2)}
 .pn1{background:linear-gradient(#fff3c4,#f2cd5c 30%,#d9a520 55%,#b8860b 80%,#e0b84a)}.pn2{background:linear-gradient(#fff,#e6e9ee 30%,#bfc5cd 55%,#9aa1ab 80%,#cdd2d8)}.pn3{background:linear-gradient(#f3c49a,#cf8a52 30%,#a8642f 55%,#7f4520 80%,#b5754a);color:#fff}
+/* 2026-12-08 今年のデータ判定：枠の色の馬番・スリム化 */
+.ecard{gap:8px;padding:5px 10px;align-items:center}.ecard .eb{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.ecard .ename{font-size:14.5px}.ecard .tags{margin:0;display:contents}.ecard .tg{margin:0;padding:0 7px;font-size:11px;line-height:1.6}.ecard .kpop{font-size:11px}
+.jh{padding:5px 10px;font-size:14.5px}.jh small{font-size:10.5px}
+.wk{flex:0 0 26px;height:24px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.wk.w0{background:var(--tag);color:var(--sub)}.wk.w1{background:#fff;color:#111}.wk.w2{background:#111;color:#fff}.wk.w3{background:#d8262b;color:#fff}.wk.w4{background:#1f5bd1;color:#fff}
+.wk.w5{background:#f5d21f;color:#111}.wk.w6{background:#1d8a3e;color:#fff}.wk.w7{background:#f08a1c;color:#fff}.wk.w8{background:#f28fb2;color:#fff}
+.ecard.g{box-shadow:inset 3px 0 0 #1c5a9c}.ecard.d{box-shadow:inset 3px 0 0 #c9631d}.ecard.k{box-shadow:inset 3px 0 0 #4a4c5e}
 /* 2026-12-08 次のレース */
 .lvd{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.lvd>summary{font-weight:900;font-size:16px;cursor:pointer}.lvd[open]>summary{margin-bottom:6px}
 .nx{margin:10px 0 14px}.nxh{font-weight:900;font-size:15px;margin-bottom:4px}.nxh small{font-size:11px;color:var(--sub);font-weight:700;margin-left:8px}
