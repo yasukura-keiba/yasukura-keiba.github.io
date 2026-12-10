@@ -89,7 +89,7 @@ footer{font-size:.78rem;color:var(--sub)}
     <b>候補の条件</b>（2020〜2026年の7年すべてで単勝回収100%超え）：6番人気以下・単勝30倍未満で、モデルの評価がオッズより高い上位20%。そのうち
     <b>当日の良い条件</b>（続戦で−4kg以下／休み明けで+10kg以上／外枠が来ている日の外枠）があり、
     <b>悪い条件</b>（続戦で+10kg以上／休み明けで−10kg以下／420kg未満／外枠が来ている日の内枠）がない馬が <b style="color:var(--pick)">★買い候補</b>。
-    判定は<b>発走前の最後の取得時点で固定</b>し、結果が出たら自動で払戻しと照らし合わせます。買い目の本線は<b>単勝</b>、馬単・3連単は検証中の参考です。
+    ★は<b>発走5分前の時点で確定</b>し（それまでは暫定）、結果が出たら自動で払戻しと照らし合わせます。買い目の本線は<b>単勝</b>、馬単・3連単は検証中の参考です。
   </div>
   <div class="rule" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center">
     <span class="chip pick"><span class="mk">★</span>買い候補</span><span>＝買う馬（下に買い目）。★★は20倍未満でモデルの評価が特に高い馬</span>
@@ -97,7 +97,7 @@ footer{font-size:.78rem;color:var(--sub)}
     <span class="chip">見送り</span><span>＝モデルは推すが当日の条件が合わない（記録用）</span>
   </div>
   <div class="sum" id="sum"></div>
-  <section class="rule" id="rec"><b>通算成績</b>（発走前に判定した★だけ・100円ずつ）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
+  <section class="rule" id="rec"><b>通算成績</b>（発走5分前に確定した★・100円ずつ。12/10は5分前の記録がないので発走直前の判定）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
   <div class="cols" id="cols"></div>
   <footer>オッズ・馬体重は発走50分前から約1分ごとに自動で取り込み、このページも1分ごとに読み直します。一般公開していません。</footer>
 </div>
@@ -157,7 +157,7 @@ function compute(x,snap,res,prevRes,B){B=B||BASE;
       if(gap<60&&ch>=10)bad.push(`続戦で+${ch}kg`); if(gap>=60&&ch<=-10)bad.push(`休み明けで${ch}kg`);}
     if(wt!=null&&wt<420)bad.push(`${wt}kg`);
     if(outer){if(h.n>x.n/2)good.push('外枠が来ている日の外');else bad.push('外枠が来ている日の内');}
-    const pick=good.length>0&&bad.length===0; const c={num:h.n,name:h.nm,odds:o,pop,ratio,good,bad,pick,strong:pick&&o<20&&ratio>=B.th10,wait:wt==null};
+    const pick=good.length>0&&bad.length===0; const c={num:h.n,name:h.nm,odds:o,pop,ratio,good,bad,pick,strong:pick&&o<20&&ratio>=B.th10,wait:wt==null,edge:pop===6||o>=25||ratio<B.th*1.05};
     if(pick&&(x.v==='水沢'||x.v==='大井'))c.warn=`${x.v}は過去の★の成績が弱い`;
     if(pick){const f=favs.filter(k=>k!==h.n).slice(0,3); c.bets={tan:[h.n],umatan:f.slice(0,2).map(k=>[h.n,k]),santan:f.flatMap(a=>f.filter(b=>b!==a).map(b=>[h.n,a,b]))};
       if(res){const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
@@ -177,13 +177,13 @@ async function render(){
     for(const x of races){
       const o=(L[v]||{})[String(x.r)]||{}; const res=((R.races||{})[v]||{})[String(x.r)]; const done=!!res;
       const prev=races.filter(y=>y.r<x.r).map(y=>[((R.races||{})[v]||{})[String(y.r)],y.n]).filter(a=>a[0]);
-      const snap=done?(o.pre||o.latest):(o.latest||o.pre); const late=done&&!o.pre;
+      const snap=o.m5||(done?(o.pre||o.latest):(o.latest||o.pre)); const fixed=!!o.m5; const late=done&&!o.m5&&!o.pre;
       const C=compute(x,snap,res,prev);
       const [ph,pm]=x.post.split(':').map(Number); const mins=(ph*60+pm)-nowm;
       let chips='',bets='';
       for(const c of C.cands){
         const win=done&&res.top[0]===c.num,in3=done&&res.top.includes(c.num); let cls='chip',mk='',why='';
-        if(c.pick){cls+=' pick';mk=c.strong?'<span class="mk">★★</span>':'<span class="mk">★</span>';why=c.good.join('・')+(c.warn?'　注意：'+c.warn:'');picks++;np++;
+        if(c.pick){cls+=' pick';mk=c.strong?'<span class="mk">★★</span>':'<span class="mk">★</span>';why=c.good.join('・')+(c.edge?'　ゆれやすい（境目に近い）':'')+(c.warn?'　注意：'+c.warn:'');picks++;np++;
           if(done&&c.ret&&!late){pickDone++;if(c.ret.tan)pickHit++;cost.tan+=100;cost.umatan+=100*c.bets.umatan.length;cost.santan+=100*c.bets.santan.length;for(const k in ret)ret[k]+=c.ret[k];}
           const y=k=>c.ret?(c.ret[k]?`<span class="y">→ ${c.ret[k].toLocaleString()}円</span>`:' → ハズレ'):'';
           bets+=`<div class="bets"><div><span class="k">単勝</span>${c.num}番 100円 ${y('tan')}</div><div><span class="k">馬単</span>${c.bets.umatan.map(b=>b.join('→')).join('、')}（${c.bets.umatan.length}点・参考）${y('umatan')}</div><div><span class="k">3連単</span>${c.num}→${[...new Set(c.bets.santan.map(b=>b[1]))].join('・')}→同（${c.bets.santan.length}点・参考）${y('santan')}</div></div>`;}
@@ -193,7 +193,7 @@ async function render(){
         chips+=`<span class="${cls}">${mk}<span class="n">${c.num}</span>${esc(c.name)}<span class="o">${c.odds}倍 ${c.pop}人</span><span class="why">${esc(why)}</span>${win?'<span class="why" style="color:var(--hit)">1着</span>':in3?'<span class="why" style="color:var(--hit)">3着内</span>':''}</span>`;
       }
       if(!chips)chips=snap?'<span class="none">候補なし</span>':'<span class="none">オッズ取り込み前（発走50分前から）</span>';
-      const tags=(C.outer?'<span class="tag bias">外枠が来ている日</span>':'')+(late?'<span class="tag late">発走前の記録なし（成績に数えない）</span>':'')+(!done&&today&&mins>0?`<span class="tag fz">発走まで${mins}分${C.weights?'':'・体重は発走40分前ごろ'}</span>`:'')+(snap?`<span class="tag fz">${done?'発走前 ':''}${esc(snap.t.slice(0,5))} の${done?'判定':'オッズ'}</span>`:'');
+      const tags=(C.outer?'<span class="tag bias">外枠が来ている日</span>':'')+(late?'<span class="tag late">発走前の記録なし（成績に数えない）</span>':'')+(!done&&today&&mins>0?`<span class="tag fz">発走まで${mins}分${C.weights?'':'・体重は発走40分前ごろ'}</span>`:'')+(snap?(fixed?`<span class="tag bias">発走5分前（${esc(snap.t.slice(0,5))}）で★確定</span>`:`<span class="tag fz">${done?'発走前 '+esc(snap.t.slice(0,5))+' の判定':'暫定（'+esc(snap.t.slice(0,5))+' のオッズ・5分前に確定）'}</span>`):'');
       const rs=done?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
       html+=`<div class="race${done?' done':''}${C.cands.some(c=>c.pick)?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="line1"><span>${esc(x.title)} ダ${x.dist}m</span>${tags}</div><div class="chips">${chips}</div>${bets}${rs}</div></div>`;
     }
@@ -210,9 +210,9 @@ async function tallyDay(day){
   const byV={}; for(const x of B.races)(byV[x.v]=byV[x.v]||[]).push(x);
   for(const [v,races] of Object.entries(byV)) for(const x of races){
     t.races++; const o=(L[v]||{})[String(x.r)]||{}; const res=((R.races||{})[v]||{})[String(x.r)]; if(!res)continue; t.done++;
-    if(!o.pre)continue;
+    const sn=o.m5||o.pre; if(!sn)continue;
     const prev=races.filter(y=>y.r<x.r).map(y=>[((R.races||{})[v]||{})[String(y.r)],y.n]).filter(a=>a[0]);
-    for(const c of compute(x,o.pre,res,prev,B).cands){ if(!c.pick||!c.ret)continue; t.n++; if(c.ret.tan)t.win++;
+    for(const c of compute(x,sn,res,prev,B).cands){ if(!c.pick||!c.ret)continue; t.n++; if(c.ret.tan)t.win++;
       t.c.tan+=100;t.c.umatan+=100*c.bets.umatan.length;t.c.santan+=100*c.bets.santan.length; for(const k in t.r)t.r[k]+=c.ret[k]; }
   }
   return t;
