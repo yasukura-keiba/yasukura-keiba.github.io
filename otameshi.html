@@ -1,0 +1,209 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>お試し予想（非公開）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 場ごとの縦の列。各レースは1行、候補馬はチップ。終わったレースは結果つきで薄く */
+:root{
+  --bg:#f5f7f4; --panel:#ffffff; --ink:#1c2420; --sub:#5d6a63; --line:#dde3dd;
+  --turf:#2f6b4a; --pick:#c8541f; --pickbg:#fdebe1; --wait:#8a6d1c; --waitbg:#f6efd9; --hit:#1f7a3c; --miss:#9aa39d;
+  --f-body:"M PLUS 1p",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1a221e; --ink:#e7ece8; --sub:#9aa79f; --line:#2b3530;
+  --turf:#6fbf8f; --pick:#ff8a52; --pickbg:#3a2418; --wait:#e0c060; --waitbg:#33301c; --hit:#6fd58f; --miss:#6b746f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1a221e; --ink:#e7ece8; --sub:#9aa79f; --line:#2b3530;
+  --turf:#6fbf8f; --pick:#ff8a52; --pickbg:#3a2418; --wait:#e0c060; --waitbg:#33301c; --hit:#6fd58f; --miss:#6b746f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
+.lock{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--turf);border:1px solid var(--turf);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.meta{color:var(--sub);font-size:.85rem}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.85rem;color:var(--sub)}
+.rule b{color:var(--ink)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.sum span b{font-family:var(--f-num);font-size:1.05rem;color:var(--pick)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.venue{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.venue h2{margin:0;font-size:1.05rem;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.venue h2 small{font-weight:500;color:var(--sub);font-size:.78rem}
+.race{display:grid;grid-template-columns:3.2rem 1fr;gap:4px 10px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.race:last-child{border-bottom:0}
+.race.done{opacity:.62}
+.race.done.haspick{opacity:1}
+.rn{font-family:var(--f-num);font-weight:500;font-size:.95rem}
+.rn small{display:block;color:var(--sub);font-size:.72rem}
+.body{min-width:0;display:flex;flex-direction:column;gap:5px}
+.line1{font-size:.78rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px}
+.tag{font-size:.7rem;font-weight:700;border-radius:3px;padding:0 6px}
+.tag.bias{background:var(--waitbg);color:var(--wait)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;border-radius:6px;padding:3px 8px;border:1px solid var(--line);display:flex;gap:6px;align-items:baseline}
+.chip .n{font-family:var(--f-num);font-weight:500}
+.chip .o{font-family:var(--f-num);font-size:.75rem;color:var(--sub)}
+.chip.pick{background:var(--pickbg);border-color:var(--pick);color:var(--ink)}
+.chip.pick .mk{color:var(--pick);font-weight:800}
+.chip.wait{background:var(--waitbg);border-color:transparent}
+.chip .why{font-size:.72rem;color:var(--sub)}
+.chip.hit{outline:2px solid var(--hit)}
+.none{font-size:.8rem;color:var(--miss)}
+.res{font-size:.78rem;color:var(--sub)}
+.res .w{color:var(--hit);font-weight:700}
+.bets{font-size:.8rem;background:var(--pickbg);border-radius:6px;padding:6px 9px;display:flex;flex-direction:column;gap:2px}
+.bets .k{display:inline-block;min-width:3.6em;font-weight:700;color:var(--pick)}
+.bets .y{font-family:var(--f-num);color:var(--hit);font-weight:700}
+.tag.late{background:var(--line);color:var(--sub)}
+.tag.fz{background:transparent;color:var(--sub);border:1px solid var(--line)}
+footer{font-size:.78rem;color:var(--sub)}
+</style>
+<style>
+[hidden]{display:none!important}
+.gate{max-width:420px;margin:12vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.gate input{font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.gate button,.tools button{font-size:.95rem;padding:8px 12px;border-radius:6px;border:1px solid var(--turf);background:var(--turf);color:#fff;font-weight:700;cursor:pointer}
+.err{color:var(--pick);font-size:.85rem;min-height:1.2em}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--sub)}
+.tools button{background:transparent;color:var(--turf);padding:4px 10px}
+.home{font-size:.85rem;color:var(--sub)}
+</style></head><body>
+<div id="gate" class="gate">
+  <b>お試し予想（非公開）</b>
+  <span class="home">パスワードを入れると、この端末で中身を読み解いて表示します。</span>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="パスワード">
+  <label class="home"><input id="keep" type="checkbox" checked> この端末で覚える</label>
+  <button id="go">開く</button><div class="err" id="err"></div>
+</div>
+<div class="wrap" id="app" hidden>
+  <header>
+    <h1>当日モデル<span class="lock">非公開・お試し</span></h1>
+    <div class="meta" id="meta"></div>
+    <div class="tools"><span id="dsel"></span><button id="logout">この端末で忘れる</button><a class="home" href="index.html">← 予想サイトへ</a></div>
+  </header>
+  <div class="rule">
+    <b>候補の条件</b>（2020〜2026年の7年すべてで単勝回収100%超え）：6番人気以下・単勝30倍未満で、モデルの評価がオッズより高い上位20%。そのうち
+    <b>当日の良い条件</b>（続戦で−4kg以下／休み明けで+10kg以上／外枠が来ている日の外枠）があり、
+    <b>悪い条件</b>（続戦で+10kg以上／休み明けで−10kg以下／420kg未満／外枠が来ている日の内枠）がない馬が <b style="color:var(--pick)">★買い候補</b>。
+    判定は<b>発走前の最後の取得時点で固定</b>し、結果が出たら自動で払戻しと照らし合わせます。買い目の本線は<b>単勝</b>、馬単・3連単は検証中の参考です。
+  </div>
+  <div class="rule" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center">
+    <span class="chip pick"><span class="mk">★</span>買い候補</span><span>＝買う馬（下に買い目）。★★は20倍未満でモデルの評価が特に高い馬</span>
+    <span class="chip wait">体重待ち</span><span>＝モデルは推すが体重の発表待ち（発走40分前ごろ）</span>
+    <span class="chip">見送り</span><span>＝モデルは推すが当日の条件が合わない（記録用）</span>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div class="cols" id="cols"></div>
+  <footer>オッズ・馬体重は発走50分前から約1分ごとに自動で取り込み、このページも1分ごとに読み直します。一般公開していません。</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const jst=()=>new Date(Date.now()+9*3600e3);
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+let DAY=(location.hash.match(/^#d(\d{8})$/)||[])[1]||ymd(jst());
+let KEY=null, BASE=null;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+async function deriveKey(pw,salt,iter){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+async function decryptDay(){
+  const E=await getJSON(`live/enc-${DAY}.json`);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},KEY,b64(E.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function unlock(pw){
+  const E=await getJSON(`live/enc-${DAY}.json`).catch(()=>null);
+  if(!E){$('#err').textContent='この日のお試し予想はまだありません（前日の夜に作ります）。';return;}
+  try{KEY=await deriveKey(pw,E.salt,E.iter);BASE=await decryptDay();}catch(e){KEY=null;$('#err').textContent='パスワードが違います。';return;}
+  if($('#keep').checked){ls.set('yk_live_key',ub64(await crypto.subtle.exportKey('raw',KEY)));}
+  start();
+}
+async function tryStored(){
+  const k=ls.get('yk_live_key'); if(!k)return false;
+  try{KEY=await crypto.subtle.importKey('raw',b64(k),{name:'AES-GCM'},true,['decrypt']);BASE=await decryptDay();return true;}catch(e){KEY=null;return false;}
+}
+$('#go').onclick=()=>unlock($('#pw').value);
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock($('#pw').value)});
+$('#logout').onclick=()=>{ls.del('yk_live_key');location.reload();};
+const ob=o=>o<4?'A':o<8?'B':o<15?'C':o<30?'D':o<60?'E':'F';
+function compute(x,snap,res,prevRes){
+  const hs=snap?snap.hs:{}; const H=x.hs.filter(h=>{const l=hs[h.n];return l&&l[0]&&!l[4]});
+  if(H.length<3)return {cands:[],weights:0};
+  const qi=H.map(h=>1/hs[h.n][0]); const t=qi.reduce((a,b)=>a+b,0);
+  const s=H.map((h,i)=>{const l=hs[h.n],o=l[0];let u=h.u0;
+    for(const [tf,wd] of Object.entries(h.tp)) u+=(tf.includes('{L}')?wd[o>=10?'L':'S']:wd[ob(o)])||0;
+    if(l[3]!=null) u+=BASE.wtc[l[3]<=-8?'down':l[3]>=8?'up':'same']||0;
+    return x.bb*Math.log(qi[i]/t)+u;});
+  const m=Math.max(...s), e=s.map(v=>Math.exp(v-m)), z=e.reduce((a,b)=>a+b,0);
+  // 当日の枠バイアス：同じ場のこのレースより前の3着内（内＝馬番が頭数の前半）
+  let tot=0,inn=0; for(const [pr,n] of prevRes){for(const k of pr.top.slice(0,3)){tot++; if(k<=n/2)inn++;}}
+  const outer=tot>=9&&inn/tot<=.35;
+  const weights=H.filter(h=>hs[h.n][2]).length; const favs=[...H].sort((a,b)=>(hs[a.n][1]||99)-(hs[b.n][1]||99)).slice(0,3).map(h=>h.n);
+  const cands=[];
+  H.forEach((h,i)=>{const l=hs[h.n],o=l[0],pop=l[1],p=e[i]/z,q=qi[i]/t,ratio=p/q;
+    if(!(pop>=6&&o<30&&ratio>=BASE.th))return;
+    const good=[],bad=[]; const wt=l[2],ch=l[3],gap=h.gap;
+    if(wt!=null&&ch!=null&&gap!=null){ if(gap<60&&ch<=-4)good.push(`続戦で${ch}kg`); if(gap>=60&&ch>=10)good.push(`休み明けで+${ch}kg`);
+      if(gap<60&&ch>=10)bad.push(`続戦で+${ch}kg`); if(gap>=60&&ch<=-10)bad.push(`休み明けで${ch}kg`);}
+    if(wt!=null&&wt<420)bad.push(`${wt}kg`);
+    if(outer){if(h.n>x.n/2)good.push('外枠が来ている日の外');else bad.push('外枠が来ている日の内');}
+    const pick=good.length>0&&bad.length===0; const c={num:h.n,name:h.nm,odds:o,pop,ratio,good,bad,pick,strong:pick&&o<20&&ratio>=BASE.th10,wait:wt==null};
+    if(pick&&(x.v==='水沢'||x.v==='大井'))c.warn=`${x.v}は過去の★の成績が弱い`;
+    if(pick){const f=favs.filter(k=>k!==h.n).slice(0,3); c.bets={tan:[h.n],umatan:f.slice(0,2).map(k=>[h.n,k]),santan:f.flatMap(a=>f.filter(b=>b!==a).map(b=>[h.n,a,b]))};
+      if(res){const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
+        c.ret={tan:pay(res.tan,c.bets.tan),umatan:c.bets.umatan.reduce((a,b)=>a+pay(res.umatan,b),0),santan:c.bets.santan.reduce((a,b)=>a+pay(res.santan,b),0)};}}
+    cands.push(c);});
+  cands.sort((a,b)=>b.ratio-a.ratio); return {cands,weights,outer,bias:`${inn}/${tot}`};
+}
+async function render(){
+  const [L,R]=await Promise.all([getJSON(`live/nar-${DAY}.json`).catch(()=>({})),getJSON(`results/nar-${DAY}.json`).catch(()=>({races:{}}))]);
+  const nowm=jst().getUTCHours()*60+jst().getUTCMinutes(); const today=DAY===ymd(jst());
+  $('#meta').textContent=`${DAY.slice(0,4)}/${DAY.slice(4,6)}/${DAY.slice(6)}　オッズ・体重の取り込み ${L._updated||'まだ'}　結果 ${R.updated||'まだ'}　（1分ごとに自動で読み直し）`;
+  let picks=0,pickDone=0,pickHit=0; const cost={tan:0,umatan:0,santan:0},ret={tan:0,umatan:0,santan:0};
+  const cols=$('#cols'); cols.innerHTML='';
+  const byV={}; for(const x of BASE.races)(byV[x.v]=byV[x.v]||[]).push(x);
+  for(const [v,races] of Object.entries(byV)){
+    const sec=document.createElement('section');sec.className='venue'; let np=0; let html='';
+    for(const x of races){
+      const o=(L[v]||{})[String(x.r)]||{}; const res=((R.races||{})[v]||{})[String(x.r)]; const done=!!res;
+      const prev=races.filter(y=>y.r<x.r).map(y=>[((R.races||{})[v]||{})[String(y.r)],y.n]).filter(a=>a[0]);
+      const snap=done?(o.pre||o.latest):(o.latest||o.pre); const late=done&&!o.pre;
+      const C=compute(x,snap,res,prev);
+      const [ph,pm]=x.post.split(':').map(Number); const mins=(ph*60+pm)-nowm;
+      let chips='',bets='';
+      for(const c of C.cands){
+        const win=done&&res.top[0]===c.num,in3=done&&res.top.includes(c.num); let cls='chip',mk='',why='';
+        if(c.pick){cls+=' pick';mk=c.strong?'<span class="mk">★★</span>':'<span class="mk">★</span>';why=c.good.join('・')+(c.warn?'　注意：'+c.warn:'');picks++;np++;
+          if(done&&c.ret&&!late){pickDone++;if(c.ret.tan)pickHit++;cost.tan+=100;cost.umatan+=100*c.bets.umatan.length;cost.santan+=100*c.bets.santan.length;for(const k in ret)ret[k]+=c.ret[k];}
+          const y=k=>c.ret?(c.ret[k]?`<span class="y">→ ${c.ret[k].toLocaleString()}円</span>`:' → ハズレ'):'';
+          bets+=`<div class="bets"><div><span class="k">単勝</span>${c.num}番 100円 ${y('tan')}</div><div><span class="k">馬単</span>${c.bets.umatan.map(b=>b.join('→')).join('、')}（${c.bets.umatan.length}点・参考）${y('umatan')}</div><div><span class="k">3連単</span>${c.num}→${[...new Set(c.bets.santan.map(b=>b[1]))].join('・')}→同（${c.bets.santan.length}点・参考）${y('santan')}</div></div>`;}
+        else if(c.wait){cls+=' wait';why='体重待ち（発表後に★か見送りが決まる）';}
+        else why=c.bad.length?'見送り：'+c.bad.join('・'):'見送り：当日の良い条件なし';
+        if(in3)cls+=' hit';
+        chips+=`<span class="${cls}">${mk}<span class="n">${c.num}</span>${esc(c.name)}<span class="o">${c.odds}倍 ${c.pop}人</span><span class="why">${esc(why)}</span>${win?'<span class="why" style="color:var(--hit)">1着</span>':in3?'<span class="why" style="color:var(--hit)">3着内</span>':''}</span>`;
+      }
+      if(!chips)chips=snap?'<span class="none">候補なし</span>':'<span class="none">オッズ取り込み前（発走50分前から）</span>';
+      const tags=(C.outer?'<span class="tag bias">外枠が来ている日</span>':'')+(late?'<span class="tag late">発走前の記録なし（成績に数えない）</span>':'')+(!done&&today&&mins>0?`<span class="tag fz">発走まで${mins}分${C.weights?'':'・体重は発走40分前ごろ'}</span>`:'')+(snap?`<span class="tag fz">${done?'発走前 ':''}${esc(snap.t.slice(0,5))} の${done?'判定':'オッズ'}</span>`:'');
+      const rs=done?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
+      html+=`<div class="race${done?' done':''}${C.cands.some(c=>c.pick)?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="line1"><span>${esc(x.title)} ダ${x.dist}m</span>${tags}</div><div class="chips">${chips}</div>${bets}${rs}</div></div>`;
+    }
+    sec.innerHTML=`<h2>${esc(v)}<small>★買い候補 ${np}頭</small></h2>`+html; cols.appendChild(sec);
+  }
+  const pct=k=>cost[k]?Math.round(ret[k]/cost[k]*100)+'%':'—';
+  $('#sum').innerHTML=`<span>★買い候補 <b>${picks}</b>頭</span><span>発走前に判定して結果が出た★ <b>${pickDone}</b>頭</span><span>うち1着 <b>${pickHit}</b>頭</span><span>単勝回収 <b>${pct('tan')}</b></span><span>馬単(参考) <b>${pct('umatan')}</b></span><span>3連単(参考) <b>${pct('santan')}</b></span>`;
+}
+async function start(){
+  $('#gate').hidden=true; $('#app').hidden=false;
+  const d=new Date(Date.UTC(+DAY.slice(0,4),+DAY.slice(4,6)-1,+DAY.slice(6))); const pv=ymd(new Date(d-864e5)), nx=ymd(new Date(+d+864e5));
+  $('#dsel').innerHTML=`<a class="home" href="#d${pv}">← 前の日</a>　<a class="home" href="#d${nx}">次の日 →</a>`;
+  await render().catch(e=>{$('#cols').innerHTML='<p class="none">データを読めませんでした。少し待って再読み込みしてください。</p>'});
+}
+window.addEventListener('hashchange',()=>location.reload());
+setInterval(()=>{if(BASE)render().catch(()=>{})},60000);
+tryStored().then(ok=>{if(ok)start();});
+</script></body></html>

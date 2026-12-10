@@ -89,7 +89,7 @@ def nar_parse(s):
         rows.append([int(rk.group(1)) if rk and rk.group(1) else 0, int(nm[1]), int(pp.group(1)) if pp else 0])
     if not rows or not any(r[0] for r in rows): return None
     t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '|', s[i:i + 6000]))); t = re.sub(r'(\|\s*)+', '|', t)
-    KEYS = ('単勝', '複勝', '枠連', '馬連', 'ワイド', '馬単', '3連複', '3連単')
+    KEYS = ('単勝', '複勝', '枠連', '馬連', 'ワイド', '枠単', '馬単', '3連複', '3連単')  # 枠単（南関・金沢）が混ざらないように 12/10
 
     def grab(key, n):
         m = re.search(r'\|' + key + r'\|(.*?)(?=\|(?:' + '|'.join(k for k in KEYS if k != key) + r')\||\|var |$)', t)
@@ -98,7 +98,7 @@ def nar_parse(s):
         return [[nums[k * n:(k + 1) * n], y] for k, y in enumerate(yen) if len(nums) >= (k + 1) * n]
     top = [r[1] for r in sorted([r for r in rows if r[0]], key=lambda r: r[0])[:3]]
     return dict(top=top, pop={str(r[1]): r[2] for r in rows}, tan=grab('単勝', 1), fuku=grab('複勝', 1), wide=grab('ワイド', 2),
-                umaren=grab('馬連', 2), umatan=grab('馬単', 2), sanpuku=grab('3連複', 3))
+                umaren=grab('馬連', 2), umatan=grab('馬単', 2), sanpuku=grab('3連複', 3), santan=grab('3連単', 3))
 
 
 def nar_main():
