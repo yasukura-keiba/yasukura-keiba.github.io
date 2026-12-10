@@ -60,6 +60,11 @@ h1{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
 footer{font-size:.78rem;color:var(--sub)}
 </style>
 <style>[hidden]{display:none!important}
+/* GBM は常に黒基調（端末の明暗設定に関係なく） */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#0a0b0e;--panel:#121419;--ink:#e3e6ec;--sub:#8b92a1;--line:#262a33;--turf:#9aa3b5;--pick:#e3e6ec;--pickbg:#1b1f27;--wait:#8b92a1;--waitbg:#171a21;--hit:#7fd1a0;--miss:#5d6370;color-scheme:dark}
+.lock{color:#8b92a1!important;border-color:#3b404c!important}
+.chip.pick .mk{color:#e3e6ec}
+.bets .k{color:#9aa3b5}
 .gbmh span:first-child{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.24em;color:var(--ink)}
 .gbmbar{background:#07080b;color:#c9ced8;margin:calc(-1 * 20px) calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;padding:14px max(16px, env(safe-area-inset-left, 0px));font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;font-size:.8rem;border-bottom:1px solid #3b404c}
 #rectab table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:6px;min-width:420px}
