@@ -1,0 +1,41 @@
+name: live
+on:
+  schedule:
+    # JST 9:50〜21:00 に起動。1回の実行の中で約1分ごとに取得（GitHubの定期起動は遅れやすいため、ループで回す）
+    - cron: '*/20 0-11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-loop
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s); last_full=0; last_push=0
+          while :; do
+            hm=$(TZ=Asia/Tokyo date +%H%M)
+            if [ "$hm" -lt 0950 ] || [ "$hm" -gt 2100 ]; then echo "time over $hm"; break; fi
+            if [ $(( $(date +%s) - start )) -gt 20400 ]; then echo "run limit"; break; fi
+            [ -f live/races-$(TZ=Asia/Tokyo date +%Y%m%d).json ] || { echo "no races today"; break; }
+            now=$(date +%s); F=0; [ $((now - last_full)) -ge 600 ] && { F=1; last_full=$now; }
+            FULL=$F python3 live_fetch.py || true
+            if [ $((now - last_push)) -ge 120 ]; then
+              git add -A live || true
+              if ! git diff --cached --quiet; then
+                git commit -q -m "live update"
+                for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+                last_push=$now
+              fi
+            fi
+            sleep 45
+          done
