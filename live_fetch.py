@@ -34,8 +34,7 @@ for x in R['races']:
     if t_[:5] < x['post']: o['pre'] = snap
     # どの時点で決めて買うのが良いかを比べるため、発走10分前・5分前の取得も残す（12/10）
     if 5 < mins <= 10 and 'm10' not in o: o['m10'] = snap
-    if 3 < mins <= 5 and 'm5' not in o: o['m5'] = snap
-    if 1 < mins <= 3 and 'm3' not in o: o['m3'] = snap
+    if 1 < mins <= 5 and 'm5' not in o: o['m5'] = snap
     n += 1
 out['_updated'] = datetime.datetime.now(JST).strftime('%H:%M:%S')
 os.makedirs('live', exist_ok=True); json.dump(out, open(fp, 'w'), ensure_ascii=False, separators=(',', ':'))
