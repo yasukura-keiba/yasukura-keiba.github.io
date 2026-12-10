@@ -67,6 +67,10 @@ footer{font-size:.78rem;color:var(--sub)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--sub)}
 .tools button{background:transparent;color:var(--turf);padding:4px 10px}
 .home{font-size:.85rem;color:var(--sub)}
+#rectab table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:6px;min-width:520px}
+#rectab th,#rectab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink)}
+#rectab th:first-child,#rectab td:first-child{text-align:left}
+#rectab tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 </style></head><body>
 <div id="gate" class="gate">
   <b>お試し予想（非公開）</b>
@@ -93,6 +97,7 @@ footer{font-size:.78rem;color:var(--sub)}
     <span class="chip">見送り</span><span>＝モデルは推すが当日の条件が合わない（記録用）</span>
   </div>
   <div class="sum" id="sum"></div>
+  <section class="rule" id="rec"><b>通算成績</b>（発走前に判定した★だけ・100円ずつ）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
   <div class="cols" id="cols"></div>
   <footer>オッズ・馬体重は発走50分前から約1分ごとに自動で取り込み、このページも1分ごとに読み直します。一般公開していません。</footer>
 </div>
@@ -131,13 +136,13 @@ $('#go').onclick=()=>unlock($('#pw').value);
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock($('#pw').value)});
 $('#logout').onclick=()=>{ls.del('yk_live_key');location.reload();};
 const ob=o=>o<4?'A':o<8?'B':o<15?'C':o<30?'D':o<60?'E':'F';
-function compute(x,snap,res,prevRes){
+function compute(x,snap,res,prevRes,B){B=B||BASE;
   const hs=snap?snap.hs:{}; const H=x.hs.filter(h=>{const l=hs[h.n];return l&&l[0]&&!l[4]});
   if(H.length<3)return {cands:[],weights:0};
   const qi=H.map(h=>1/hs[h.n][0]); const t=qi.reduce((a,b)=>a+b,0);
   const s=H.map((h,i)=>{const l=hs[h.n],o=l[0];let u=h.u0;
     for(const [tf,wd] of Object.entries(h.tp)) u+=(tf.includes('{L}')?wd[o>=10?'L':'S']:wd[ob(o)])||0;
-    if(l[3]!=null) u+=BASE.wtc[l[3]<=-8?'down':l[3]>=8?'up':'same']||0;
+    if(l[3]!=null) u+=B.wtc[l[3]<=-8?'down':l[3]>=8?'up':'same']||0;
     return x.bb*Math.log(qi[i]/t)+u;});
   const m=Math.max(...s), e=s.map(v=>Math.exp(v-m)), z=e.reduce((a,b)=>a+b,0);
   // 当日の枠バイアス：同じ場のこのレースより前の3着内（内＝馬番が頭数の前半）
@@ -146,13 +151,13 @@ function compute(x,snap,res,prevRes){
   const weights=H.filter(h=>hs[h.n][2]).length; const favs=[...H].sort((a,b)=>(hs[a.n][1]||99)-(hs[b.n][1]||99)).slice(0,3).map(h=>h.n);
   const cands=[];
   H.forEach((h,i)=>{const l=hs[h.n],o=l[0],pop=l[1],p=e[i]/z,q=qi[i]/t,ratio=p/q;
-    if(!(pop>=6&&o<30&&ratio>=BASE.th))return;
+    if(!(pop>=6&&o<30&&ratio>=B.th))return;
     const good=[],bad=[]; const wt=l[2],ch=l[3],gap=h.gap;
     if(wt!=null&&ch!=null&&gap!=null){ if(gap<60&&ch<=-4)good.push(`続戦で${ch}kg`); if(gap>=60&&ch>=10)good.push(`休み明けで+${ch}kg`);
       if(gap<60&&ch>=10)bad.push(`続戦で+${ch}kg`); if(gap>=60&&ch<=-10)bad.push(`休み明けで${ch}kg`);}
     if(wt!=null&&wt<420)bad.push(`${wt}kg`);
     if(outer){if(h.n>x.n/2)good.push('外枠が来ている日の外');else bad.push('外枠が来ている日の内');}
-    const pick=good.length>0&&bad.length===0; const c={num:h.n,name:h.nm,odds:o,pop,ratio,good,bad,pick,strong:pick&&o<20&&ratio>=BASE.th10,wait:wt==null};
+    const pick=good.length>0&&bad.length===0; const c={num:h.n,name:h.nm,odds:o,pop,ratio,good,bad,pick,strong:pick&&o<20&&ratio>=B.th10,wait:wt==null};
     if(pick&&(x.v==='水沢'||x.v==='大井'))c.warn=`${x.v}は過去の★の成績が弱い`;
     if(pick){const f=favs.filter(k=>k!==h.n).slice(0,3); c.bets={tan:[h.n],umatan:f.slice(0,2).map(k=>[h.n,k]),santan:f.flatMap(a=>f.filter(b=>b!==a).map(b=>[h.n,a,b]))};
       if(res){const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
@@ -197,13 +202,37 @@ async function render(){
   const pct=k=>cost[k]?Math.round(ret[k]/cost[k]*100)+'%':'—';
   $('#sum').innerHTML=`<span>★買い候補 <b>${picks}</b>頭</span><span>発走前に判定して結果が出た★ <b>${pickDone}</b>頭</span><span>うち1着 <b>${pickHit}</b>頭</span><span>単勝回収 <b>${pct('tan')}</b></span><span>馬単(参考) <b>${pct('umatan')}</b></span><span>3連単(参考) <b>${pct('santan')}</b></span>`;
 }
+
+async function tallyDay(day){
+  let B; if(day===DAY) B=BASE; else { const E=await getJSON(`live/enc-${day}.json`); B=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},KEY,b64(E.ct)))); }
+  const [L,R]=await Promise.all([getJSON(`live/nar-${day}.json`).catch(()=>({})),getJSON(`results/nar-${day}.json`).catch(()=>({races:{}}))]);
+  const t={n:0,win:0,c:{tan:0,umatan:0,santan:0},r:{tan:0,umatan:0,santan:0},races:0,done:0};
+  const byV={}; for(const x of B.races)(byV[x.v]=byV[x.v]||[]).push(x);
+  for(const [v,races] of Object.entries(byV)) for(const x of races){
+    t.races++; const o=(L[v]||{})[String(x.r)]||{}; const res=((R.races||{})[v]||{})[String(x.r)]; if(!res)continue; t.done++;
+    if(!o.pre)continue;
+    const prev=races.filter(y=>y.r<x.r).map(y=>[((R.races||{})[v]||{})[String(y.r)],y.n]).filter(a=>a[0]);
+    for(const c of compute(x,o.pre,res,prev,B).cands){ if(!c.pick||!c.ret)continue; t.n++; if(c.ret.tan)t.win++;
+      t.c.tan+=100;t.c.umatan+=100*c.bets.umatan.length;t.c.santan+=100*c.bets.santan.length; for(const k in t.r)t.r[k]+=c.ret[k]; }
+  }
+  return t;
+}
+async function renderRecord(){
+  const idx=await getJSON('live/index.json').catch(()=>({days:[DAY]})); const rows=[]; const tot={n:0,win:0,c:{tan:0,umatan:0,santan:0},r:{tan:0,umatan:0,santan:0}};
+  for(const d of idx.days){ if(d>ymd(jst()))continue; try{const t=await tallyDay(d); rows.push([d,t]); tot.n+=t.n;tot.win+=t.win; for(const k in tot.c){tot.c[k]+=t.c[k];tot.r[k]+=t.r[k];}}catch(e){} }
+  const pc=(t,k)=>t.c[k]?Math.round(t.r[k]/t.c[k]*100)+'%':'—';
+  const tr=(lab,t,extra='')=>`<tr${extra}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t,'tan')}</td><td>${pc(t,'umatan')}</td><td>${pc(t,'santan')}</td><td>${(t.r.tan-t.c.tan).toLocaleString()}円</td></tr>`;
+  $('#rectab').innerHTML=`<table><tr><th>日付</th><th>★</th><th>1着</th><th>単勝回収</th><th>馬単(参考)</th><th>3連単(参考)</th><th>単勝の収支</th></tr>`+
+    rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.races?'（途中）':''}`,t)).join('')+tr('通算',tot,' class="tot"')+'</table>';
+}
 async function start(){
   $('#gate').hidden=true; $('#app').hidden=false;
   const d=new Date(Date.UTC(+DAY.slice(0,4),+DAY.slice(4,6)-1,+DAY.slice(6))); const pv=ymd(new Date(d-864e5)), nx=ymd(new Date(+d+864e5));
   $('#dsel').innerHTML=`<a class="home" href="#d${pv}">← 前の日</a>　<a class="home" href="#d${nx}">次の日 →</a>`;
   await render().catch(e=>{$('#cols').innerHTML='<p class="none">データを読めませんでした。少し待って再読み込みしてください。</p>'});
+  renderRecord().catch(()=>{$('#rectab').textContent='成績を読めませんでした。'});
 }
 window.addEventListener('hashchange',()=>location.reload());
-setInterval(()=>{if(BASE)render().catch(()=>{})},60000);
+setInterval(()=>{if(BASE){render().catch(()=>{});renderRecord().catch(()=>{});}},60000);
 tryStored().then(ok=>{if(ok)start();});
 </script></body></html>
