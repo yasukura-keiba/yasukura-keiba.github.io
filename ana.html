@@ -1,0 +1,135 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>当日穴モデル｜安倉の全レース予想</title><meta name="description" content="安倉の当日穴モデル。人気薄の単勝候補を各レースの発走5分前に発表し、外れも含めて全結果を公開しています。">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 場ごとの縦の列。各レースは1行、候補馬はチップ。終わったレースは結果つきで薄く */
+:root{
+  --bg:#f5f7f4; --panel:#ffffff; --ink:#1c2420; --sub:#5d6a63; --line:#dde3dd;
+  --turf:#2f6b4a; --pick:#c8541f; --pickbg:#fdebe1; --wait:#8a6d1c; --waitbg:#f6efd9; --hit:#1f7a3c; --miss:#9aa39d;
+  --f-body:"M PLUS 1p",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1a221e; --ink:#e7ece8; --sub:#9aa79f; --line:#2b3530;
+  --turf:#6fbf8f; --pick:#ff8a52; --pickbg:#3a2418; --wait:#e0c060; --waitbg:#33301c; --hit:#6fd58f; --miss:#6b746f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1a221e; --ink:#e7ece8; --sub:#9aa79f; --line:#2b3530;
+  --turf:#6fbf8f; --pick:#ff8a52; --pickbg:#3a2418; --wait:#e0c060; --waitbg:#33301c; --hit:#6fd58f; --miss:#6b746f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
+.lock{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--turf);border:1px solid var(--turf);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.meta{color:var(--sub);font-size:.85rem}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.85rem;color:var(--sub)}
+.rule b{color:var(--ink)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.sum span b{font-family:var(--f-num);font-size:1.05rem;color:var(--pick)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.venue{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.venue h2{margin:0;font-size:1.05rem;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.venue h2 small{font-weight:500;color:var(--sub);font-size:.78rem}
+.race{display:grid;grid-template-columns:3.2rem 1fr;gap:4px 10px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.race:last-child{border-bottom:0}
+.race.done{opacity:.62}
+.race.done.haspick{opacity:1}
+.rn{font-family:var(--f-num);font-weight:500;font-size:.95rem}
+.rn small{display:block;color:var(--sub);font-size:.72rem}
+.body{min-width:0;display:flex;flex-direction:column;gap:5px}
+.line1{font-size:.78rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px}
+.tag{font-size:.7rem;font-weight:700;border-radius:3px;padding:0 6px}
+.tag.bias{background:var(--waitbg);color:var(--wait)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;border-radius:6px;padding:3px 8px;border:1px solid var(--line);display:flex;gap:6px;align-items:baseline}
+.chip .n{font-family:var(--f-num);font-weight:500}
+.chip .o{font-family:var(--f-num);font-size:.75rem;color:var(--sub)}
+.chip.pick{background:var(--pickbg);border-color:var(--pick);color:var(--ink)}
+.chip.pick .mk{color:var(--pick);font-weight:800}
+.chip.wait{background:var(--waitbg);border-color:transparent}
+.chip .why{font-size:.72rem;color:var(--sub)}
+.chip.hit{outline:2px solid var(--hit)}
+.none{font-size:.8rem;color:var(--miss)}
+.res{font-size:.78rem;color:var(--sub)}
+.res .w{color:var(--hit);font-weight:700}
+.bets{font-size:.8rem;background:var(--pickbg);border-radius:6px;padding:6px 9px;display:flex;flex-direction:column;gap:2px}
+.bets .k{display:inline-block;min-width:3.6em;font-weight:700;color:var(--pick)}
+.bets .y{font-family:var(--f-num);color:var(--hit);font-weight:700}
+.tag.late{background:var(--line);color:var(--sub)}
+.tag.fz{background:transparent;color:var(--sub);border:1px solid var(--line)}
+footer{font-size:.78rem;color:var(--sub)}
+</style>
+<style>[hidden]{display:none!important}
+#rectab table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:6px;min-width:420px}
+#rectab th,#rectab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink)}
+#rectab th:first-child,#rectab td:first-child{text-align:left}
+#rectab tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.home{font-size:.85rem;color:var(--sub)}
+.wait2{font-size:.8rem;color:var(--sub)}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1>当日穴モデル<span class="lock">検証中・無料公開</span></h1>
+    <div class="meta" id="meta"></div>
+    <div class="home"><span id="dsel"></span>　<a class="home" href="index.html">← 安倉の全レース予想へ</a></div>
+  </header>
+  <div class="rule">
+    安倉の独自モデルが選ぶ、<b>人気薄の単勝候補（★）</b>です。地方競馬の全レースが対象で、★のつかないレースもあります。<br>
+    ★は各レースの<b>発走5分前に発表</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
+    買い目は★の単勝100円。★★は特におすすめの馬です。検証中のため、馬券の購入はご自身の判断でお願いします。
+  </div>
+  <section class="rule" id="rec"><b>通算成績</b>（★の単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
+  <div class="cols" id="cols"></div>
+  <footer>★の発表時刻とその時点のオッズも残しています。オッズは発表後も締切まで動くため、払戻しは確定オッズです。</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jst=()=>new Date(Date.now()+9*3600e3); const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+let DAY=(location.hash.match(/^#d(\d{8})$/)||[])[1]||ymd(jst());
+async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
+function tally(P,R){const t={n:0,win:0,c:0,r:0,done:0,all:(P.races_all||[]).length};
+  for(const x of Object.values(P.races||{})){const res=((R.races||{})[x.v]||{})[String(x.r)]; if(!res)continue; t.done++;
+    for(const p of x.picks){t.n++;t.c+=100;const y=pay(res.tan,[p.num]);t.r+=y;if(y)t.win++;}}
+  return t;}
+async function renderRecord(){
+  const idx=await getJSON('pub/index.json').catch(()=>({days:[DAY]})); const rows=[]; const T={n:0,win:0,c:0,r:0};
+  for(const d of idx.days){ if(d>ymd(jst()))continue; try{const [P,R]=await Promise.all([getJSON(`pub/ana-${d}.json`),getJSON(`results/nar-${d}.json`).catch(()=>({races:{}}))]);
+    const t=tally(P,R); rows.push([d,t]); for(const k of ['n','win','c','r'])T[k]+=t[k];}catch(e){} }
+  const pc=t=>t.c?Math.round(t.r/t.c*100)+'%':'—';
+  const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td></tr>`;
+  $('#rectab').innerHTML=`<table><tr><th>日付</th><th>★</th><th>1着</th><th>単勝回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
+}
+async function render(){
+  let P; try{P=await getJSON(`pub/ana-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の当日穴モデルはありません（地方競馬の開催日の朝に公開します）。</p>';$('#meta').textContent='';return;}
+  const R=await getJSON(`results/nar-${DAY}.json`).catch(()=>({races:{}}));
+  const nowm=jst().getUTCHours()*60+jst().getUTCMinutes(); const today=DAY===ymd(jst());
+  $('#meta').textContent=`${DAY.slice(0,4)}/${+DAY.slice(4,6)}/${+DAY.slice(6)}　（1分ごとに自動で更新）`;
+  const byV={}; for(const x of P.races_all||[])(byV[x.v]=byV[x.v]||[]).push(x);
+  let html='';
+  for(const [v,races] of Object.entries(byV)){
+    let np=0, rh='';
+    for(const x of races){
+      const f=(P.races||{})[`${x.v}-${x.r}`]; const res=((R.races||{})[x.v]||{})[String(x.r)];
+      const [ph,pm]=x.post.split(':').map(Number); const mins=(ph*60+pm)-nowm;
+      let body='';
+      if(!f) body=`<span class="wait2">${today&&mins>5?`★は発走5分前（${String(Math.floor((ph*60+pm-5)/60)).padStart(2,'0')}:${String((ph*60+pm-5)%60).padStart(2,'0')}）に発表`:'判定待ち'}</span>`;
+      else if(f.status!=='確定') body='<span class="none">判定なし</span>';
+      else if(!f.picks.length) body=`<span class="none">★なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
+      else{ np+=f.picks.length;
+        body=f.picks.map(p=>{const y=res?pay(res.tan,[p.num]):null; const in3=res&&res.top.includes(p.num);
+          return `<span class="chip pick${in3?' hit':''}"><span class="mk">${p.strong?'★★':'★'}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${res?(y?`<span class="why" style="color:var(--hit)">1着 単勝${y.toLocaleString()}円</span>`:`<span class="why">${in3?'3着内':'着外'}</span>`):''}</span>`}).join('')+
+          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.map(p=>p.num).join('・')} 各100円</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
+      const rs=res?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
+      rh+=`<div class="race${res?' done':''}${f&&f.picks&&f.picks.length?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="chips">${body}</div>${rs}</div></div>`;
+    }
+    html+=`<section class="venue"><h2>${esc(v)}<small>★ ${np}頭</small></h2>${rh}</section>`;
+  }
+  $('#cols').innerHTML=html;
+  const d=new Date(Date.UTC(+DAY.slice(0,4),+DAY.slice(4,6)-1,+DAY.slice(6))); const pv=ymd(new Date(d-864e5)), nx=ymd(new Date(+d+864e5));
+  $('#dsel').innerHTML=`<a class="home" href="#d${pv}">← 前の日</a>　<a class="home" href="#d${nx}">次の日 →</a>`;
+}
+window.addEventListener('hashchange',()=>{DAY=(location.hash.match(/^#d(\d{8})$/)||[])[1]||ymd(jst());render();});
+render(); renderRecord(); setInterval(()=>{render().catch(()=>{});renderRecord().catch(()=>{});},60000);
+</script></body></html>
