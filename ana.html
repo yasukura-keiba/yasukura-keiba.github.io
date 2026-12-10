@@ -103,7 +103,7 @@ async function renderRecord(){
   $('#rectab').innerHTML=`<table><tr><th>日付</th><th>★</th><th>1着</th><th>単勝回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
 }
 async function render(){
-  let P; try{P=await getJSON(`pub/ana-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の当日穴モデルはありません（地方競馬の開催日の朝に公開します）。</p>';$('#meta').textContent='';return;}
+  let P; try{P=await getJSON(`pub/ana-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の GBM はまだありません（地方競馬の開催日の朝10時から公開します）。</p>';$('#meta').textContent='';return;}
   const R=await getJSON(`results/nar-${DAY}.json`).catch(()=>({races:{}}));
   const nowm=jst().getUTCHours()*60+jst().getUTCMinutes(); const today=DAY===ymd(jst());
   $('#meta').textContent=`${DAY.slice(0,4)}/${+DAY.slice(4,6)}/${+DAY.slice(6)}　（1分ごとに自動で更新）`;
