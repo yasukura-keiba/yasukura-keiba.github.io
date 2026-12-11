@@ -1,7 +1,8 @@
 name: live
 on:
   schedule:
-    # JST 9:50〜21:00 に起動。1回の実行の中で約1分ごとに取得（GitHubの定期起動は遅れやすいため、ループで回す）
+    # JST 8:05〜21:00 に起動（GitHub の定時起動は30〜40分遅れるので、前日UTC23時台から何回か予約）。1回の実行の中で約1分ごとに取得（GitHubの定期起動は遅れやすいため、ループで回す）
+    - cron: '5,25,45 23 * * *'
     - cron: '*/20 0-11 * * *'
   workflow_dispatch:
 permissions:
@@ -24,7 +25,7 @@ jobs:
           start=$(date +%s); last_full=0; last_push=0
           while :; do
             hm=$(TZ=Asia/Tokyo date +%H%M)
-            if [ "$hm" -lt 0950 ] || [ "$hm" -gt 2100 ]; then echo "time over $hm"; break; fi
+            if [ "$hm" -lt 0800 ] || [ "$hm" -gt 2100 ]; then echo "time over $hm"; break; fi
             if [ $(( $(date +%s) - start )) -gt 20400 ]; then echo "run limit"; break; fi
             [ -f live/races-$(TZ=Asia/Tokyo date +%Y%m%d).json ] || { echo "no races today"; break; }
             now=$(date +%s); F=0; [ $((now - last_full)) -ge 600 ] && { F=1; last_full=$now; }
