@@ -75,6 +75,8 @@ footer{font-size:.78rem;color:var(--sub)}
 #rectab tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 .home{font-size:.85rem;color:var(--sub)}
 .wait2{font-size:.8rem;color:var(--sub)}
+.chip.prov{border-style:dashed;border-color:#5d6370;background:#15181e}
+.chip.wait{background:#171a21;border-color:transparent}
 </style></head><body>
 <div class="wrap">
   <header>
@@ -85,7 +87,7 @@ footer{font-size:.78rem;color:var(--sub)}
   <div class="rule">
     「穴馬のススメ -地方GBM版-」は、安倉の独自モデルGBMが選ぶ<b>人気薄の単勝候補</b>です。地方競馬の全レースが対象で、候補のいないレースもあります。<br>
 <b>★＝本命候補</b>（6番人気以下）、<b>☆＝準候補</b>（★より数が多く、回収率はやや控えめ）。手堅く買うなら★だけ、数を打つなら☆までがおすすめです。<br>
-    ★・☆は各レースの<b>発走5分前に発表</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
+    ★・☆は各レースの<b>発走5分前に確定</b>し、そのあとは変更しません。確定前は、今のオッズでの<b>暫定の候補</b>と、馬体重の発表を待っている<b>体重待ち</b>の馬も表示します（成績に数えるのは確定した★・☆だけです）。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
     買い目は★・☆の単勝100円。★★は特におすすめの馬です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
   </div>
   <section class="rule" id="rec"><b>通算成績</b>（単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
@@ -125,7 +127,13 @@ async function render(){
       const f=(P.races||{})[`${x.v}-${x.r}`]; const res=((R.races||{})[x.v]||{})[String(x.r)];
       const [ph,pm]=x.post.split(':').map(Number); const mins=(ph*60+pm)-nowm;
       let body='';
-      if(!f) body=`<span class="wait2">${today&&mins>5?`候補は発走5分前（${String(Math.floor((ph*60+pm-5)/60)).padStart(2,'0')}:${String((ph*60+pm-5)%60).padStart(2,'0')}）に発表`:'判定待ち'}</span>`;
+      const pv=((P.prov||{})[`${x.v}-${x.r}`]); const fixAt=`${String(Math.floor((ph*60+pm-5)/60)).padStart(2,'0')}:${String((ph*60+pm-5)%60).padStart(2,'0')}`;
+      if(!f && pv && pv.picks.length){
+        body=pv.picks.map(p=>p.status==='wait'
+          ? `<span class="chip wait"><span class="mk">${p.tier==='sub'?'☆':'★'}?</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気</span><span class="why">体重待ち</span></span>`
+          : `<span class="chip prov"><span class="mk">${p.tier==='sub'?'☆':'★'}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気</span><span class="why">暫定</span></span>`).join('')+
+          `<span class="wait2">${esc(pv.t.slice(0,5))}時点・${fixAt}（発走5分前）に確定</span>`;}
+      else if(!f) body=`<span class="wait2">${today&&mins>5?(pv?`今のところ候補なし（${esc(pv.t.slice(0,5))}時点）・${fixAt}に確定`:`候補は${fixAt}（発走5分前）に確定。オッズが入りしだい暫定の候補を表示`):'判定待ち'}</span>`;
       else if(f.status!=='確定') body='<span class="none">判定なし</span>';
       else if(!f.picks.length) body=`<span class="none">候補なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
       else{ np+=f.picks.length;
