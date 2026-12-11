@@ -68,7 +68,8 @@ footer{font-size:.78rem;color:var(--sub)}
 .gbmsub{white-space:nowrap;display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.12em;font-size:.7em;color:var(--sub)}
 .gbmh_unused{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.24em;color:var(--ink)}
 .gbmbar{background:#07080b;color:#c9ced8;margin:calc(-1 * 20px) calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;padding:14px max(16px, env(safe-area-inset-left, 0px));font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;font-size:.8rem;border-bottom:1px solid #3b404c}
-#rectab table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:6px;min-width:420px}
+#rectab table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:6px;min-width:560px}
+#rectab th{text-align:center!important}
 #rectab th,#rectab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink)}
 #rectab th:first-child,#rectab td:first-child{text-align:left}
 #rectab tr.tot td{font-weight:800;border-top:2px solid var(--line)}
@@ -82,11 +83,12 @@ footer{font-size:.78rem;color:var(--sub)}
     <div class="home"><span id="dsel"></span>　<a class="home" href="index.html">← 安倉の全レース予想へ</a></div>
   </header>
   <div class="rule">
-    「穴馬のススメ -地方GBM版-」は、安倉の独自モデルGBMが選ぶ<b>人気薄の単勝候補（★）</b>です。地方競馬の全レースが対象で、★のつかないレースもあります。<br>
-    ★は各レースの<b>発走5分前に発表</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
-    買い目は★の単勝100円。★★は特におすすめの馬です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
+    「穴馬のススメ -地方GBM版-」は、安倉の独自モデルGBMが選ぶ<b>人気薄の単勝候補</b>です。地方競馬の全レースが対象で、候補のいないレースもあります。<br>
+<b>★＝本命候補</b>（6番人気以下）、<b>☆＝準候補</b>（★より数が多く、回収率はやや控えめ）。手堅く買うなら★だけ、数を打つなら☆までがおすすめです。<br>
+    ★・☆は各レースの<b>発走5分前に発表</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
+    買い目は★・☆の単勝100円。★★は特におすすめの馬です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
   </div>
-  <section class="rule" id="rec"><b>通算成績</b>（★の単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
+  <section class="rule" id="rec"><b>通算成績</b>（単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
   <div class="cols" id="cols"></div>
   <footer>★の発表時刻とその時点のオッズも残しています。オッズは発表後も締切まで動くため、払戻しは確定オッズです。</footer>
 </div>
@@ -97,17 +99,18 @@ const jst=()=>new Date(Date.now()+9*3600e3); const ymd=d=>d.toISOString().slice(
 let DAY=(location.hash.match(/^#d(\d{8})$/)||[])[1]||ymd(jst());
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
 const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
-function tally(P,R){const t={n:0,win:0,c:0,r:0,done:0,all:(P.races_all||[]).length};
+function tally(P,R){const t={n:0,win:0,c:0,r:0,sn:0,sc:0,sr:0,done:0,all:(P.races_all||[]).length};
   for(const x of Object.values(P.races||{})){const res=((R.races||{})[x.v]||{})[String(x.r)]; if(!res)continue; t.done++;
-    for(const p of x.picks){t.n++;t.c+=100;const y=pay(res.tan,[p.num]);t.r+=y;if(y)t.win++;}}
+    for(const p of x.picks){const y=pay(res.tan,[p.num]); t.sn++;t.sc+=100;t.sr+=y; if((p.tier||'star')==='star'){t.n++;t.c+=100;t.r+=y;if(y)t.win++;}}}
   return t;}
 async function renderRecord(){
-  const idx=await getJSON('pub/index.json').catch(()=>({days:[DAY]})); const rows=[]; const T={n:0,win:0,c:0,r:0};
+  const idx=await getJSON('pub/index.json').catch(()=>({days:[DAY]})); const rows=[]; const T={n:0,win:0,c:0,r:0,sn:0,sc:0,sr:0};
   for(const d of idx.days){ if(d>ymd(jst()))continue; try{const [P,R]=await Promise.all([getJSON(`pub/ana-${d}.json`),getJSON(`results/nar-${d}.json`).catch(()=>({races:{}}))]);
-    const t=tally(P,R); rows.push([d,t]); for(const k of ['n','win','c','r'])T[k]+=t[k];}catch(e){} }
+    const t=tally(P,R); rows.push([d,t]); for(const k of ['n','win','c','r','sn','sc','sr'])T[k]+=t[k];}catch(e){} }
   const pc=t=>t.c?Math.round(t.r/t.c*100)+'%':'—';
-  const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td></tr>`;
-  $('#rectab').innerHTML=`<table><tr><th>日付</th><th>★</th><th>1着</th><th>単勝回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
+  const pc2=t=>t.sc?Math.round(t.sr/t.sc*100)+'%':'—';
+  const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td><td>${t.sn}</td><td>${pc2(t)}</td><td>${(t.sr-t.sc).toLocaleString()}円</td></tr>`;
+  $('#rectab').innerHTML=`<table><tr><th rowspan="2">日付</th><th colspan="4">★だけ</th><th colspan="3">★＋☆</th></tr><tr><th>頭数</th><th>1着</th><th>回収率</th><th>収支</th><th>頭数</th><th>回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
 }
 async function render(){
   let P; try{P=await getJSON(`pub/ana-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の穴馬のススメはまだありません（地方競馬の開催日の朝10時から公開します）。</p>';$('#meta').textContent='';return;}
@@ -122,17 +125,17 @@ async function render(){
       const f=(P.races||{})[`${x.v}-${x.r}`]; const res=((R.races||{})[x.v]||{})[String(x.r)];
       const [ph,pm]=x.post.split(':').map(Number); const mins=(ph*60+pm)-nowm;
       let body='';
-      if(!f) body=`<span class="wait2">${today&&mins>5?`★は発走5分前（${String(Math.floor((ph*60+pm-5)/60)).padStart(2,'0')}:${String((ph*60+pm-5)%60).padStart(2,'0')}）に発表`:'判定待ち'}</span>`;
+      if(!f) body=`<span class="wait2">${today&&mins>5?`候補は発走5分前（${String(Math.floor((ph*60+pm-5)/60)).padStart(2,'0')}:${String((ph*60+pm-5)%60).padStart(2,'0')}）に発表`:'判定待ち'}</span>`;
       else if(f.status!=='確定') body='<span class="none">判定なし</span>';
-      else if(!f.picks.length) body=`<span class="none">★なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
+      else if(!f.picks.length) body=`<span class="none">候補なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
       else{ np+=f.picks.length;
         body=f.picks.map(p=>{const y=res?pay(res.tan,[p.num]):null; const in3=res&&res.top.includes(p.num);
-          return `<span class="chip pick${in3?' hit':''}"><span class="mk">${p.strong?'★★':'★'}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${res?(y?`<span class="why" style="color:var(--hit)">1着 単勝${y.toLocaleString()}円</span>`:`<span class="why">${in3?'3着内':'着外'}</span>`):''}</span>`}).join('')+
-          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.map(p=>p.num).join('・')} 各100円</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
+          return `<span class="chip pick${in3?' hit':''}"><span class="mk">${p.strong?'★★':(p.tier==='sub'?'☆':'★')}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${res?(y?`<span class="why" style="color:var(--hit)">1着 単勝${y.toLocaleString()}円</span>`:`<span class="why">${in3?'3着内':'着外'}</span>`):''}</span>`}).join('')+
+          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.map(p=>(p.tier==='sub'?'☆':'★')+p.num).join('・')} 各100円</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
       const rs=res?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
       rh+=`<div class="race${res?' done':''}${f&&f.picks&&f.picks.length?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="chips">${body}</div>${rs}</div></div>`;
     }
-    html+=`<section class="venue"><h2>${esc(v)}<small>★ ${np}頭</small></h2>${rh}</section>`;
+    html+=`<section class="venue"><h2>${esc(v)}<small>候補 ${np}頭</small></h2>${rh}</section>`;
   }
   $('#cols').innerHTML=html;
   const d=new Date(Date.UTC(+DAY.slice(0,4),+DAY.slice(4,6)-1,+DAY.slice(6))); const pv=ymd(new Date(d-864e5)), nx=ymd(new Date(+d+864e5));
