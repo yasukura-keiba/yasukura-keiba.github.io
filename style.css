@@ -57,7 +57,7 @@ h2{font-size:20px;margin:32px 0 12px}.tile .k{font-size:13px}.tile .s{font-size:
 .kill{background:var(--kill);border-left:4px solid #8c8c96;border-radius:8px;padding:8px 14px;margin:6px 0;font-size:15px}.kill b{color:var(--ink)}.kill .z{color:var(--red);font-weight:900}.hl{color:#cd1e1e;font-weight:900}.hlb{color:#1c468c;font-weight:900}
 nav a{color:#e8e8f0;text-decoration:none;margin-left:16px;font-size:15px;font-weight:700}nav a:hover{color:#f0c850}
 nav a.gbmlink{white-space:nowrap}
-nav a .gbmtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:#07080b;border:1px solid #3b404c;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.72em;font-weight:700;letter-spacing:.18em;color:#c9ced8;vertical-align:1px;line-height:1.6}
+nav a .gbmtag{display:inline-block;margin-left:0;padding:0 6px;border-radius:3px;background:#07080b;border:1px solid #3b404c;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.72em;font-weight:700;letter-spacing:.18em;color:#c9ced8;vertical-align:1px;line-height:1.6}
 nav a.gbmlink:hover .gbmtag{border-color:#6b7385;color:#fff}
 main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:26px;margin:8px 0 4px}h2{font-size:21px;margin:34px 0 12px;padding-left:10px;border-left:6px solid var(--acc)}
