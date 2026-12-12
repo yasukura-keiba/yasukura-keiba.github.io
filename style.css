@@ -59,6 +59,9 @@ nav a{color:#e8e8f0;text-decoration:none;margin-left:16px;font-size:15px;font-we
 nav a.gbmlink{white-space:nowrap}
 nav a .gbmtag{display:inline-block;margin-left:0;padding:0 6px;border-radius:3px;background:#07080b;border:1px solid #3b404c;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.72em;font-weight:700;letter-spacing:.06em;color:#c9ced8;vertical-align:1px;line-height:1.6}
 nav a.gbmlink:hover .gbmtag{border-color:#6b7385;color:#fff}
+nav a .gbmtag small{font-size:.82em;margin-left:5px;padding-left:5px;border-left:1px solid #3b404c;letter-spacing:0;color:#9aa3b5}
+nav a .gbmtag.jra{background:#0a1730;border-color:#2f5fa8;color:#cfe0ff}nav a .gbmtag.jra small{border-left-color:#2f5fa8;color:#8fb4ff}
+nav a.gbmlink:hover .gbmtag.jra{border-color:#5d8ee0}
 main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:26px;margin:8px 0 4px}h2{font-size:21px;margin:34px 0 12px;padding-left:10px;border-left:6px solid var(--acc)}
 .lead{color:var(--sub);margin:0 0 18px}
