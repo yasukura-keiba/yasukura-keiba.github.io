@@ -45,7 +45,30 @@ def parse(s):
                 umaren=pay('馬連', 2), umatan=pay('馬単', 2), sanpuku=pay('3連複', 3))
 
 
+JRA_NK = {'01': '札幌', '02': '函館', '03': '福島', '04': '新潟', '05': '東京', '06': '中山', '07': '中京', '08': '京都', '09': '阪神', '10': '小倉'}
+
+
 def main():
+    """中央（2026-12-13〜 netkeiba から。JRA 公式は自動取得を 403 で拒否するようになったため切り替え）"""
+    fp = f'results/{DAY}.json'
+    out = json.load(open(fp)) if os.path.exists(fp) else {'date': DAY, 'races': {}}
+    lst = nar_get(f'https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={DAY}')
+    ids = sorted(set(re.findall(r'result\.html\?race_id=(\d{12})', lst)))
+    changed = False
+    for rid in ids:
+        v = JRA_NK.get(rid[4:6])
+        if not v: continue
+        r = str(int(rid[10:])); out['races'].setdefault(v, {})
+        if r in out['races'][v]: continue
+        x = nar_parse(nar_get(f'https://race.netkeiba.com/race/result.html?race_id={rid}'))
+        if x: out['races'][v][r] = x; changed = True
+    out['updated'] = datetime.datetime.now(JST).strftime('%H:%M')
+    if changed:
+        os.makedirs('results', exist_ok=True); json.dump(out, open(fp, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('JRA', {v: len(x) for v, x in out['races'].items()})
+
+
+def main_jra_official():
     fp = f'results/{DAY}.json'
     out = json.load(open(fp)) if os.path.exists(fp) else {'date': DAY, 'races': {}}
     m = post('pw01sli00/AF')
