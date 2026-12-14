@@ -89,7 +89,7 @@ footer{font-size:.78rem;color:var(--sub)}
     「Overlay AI -地方ver.-」は、安倉の独自モデルが選ぶ<b>人気薄の単勝候補</b>です。地方競馬の全レースが対象で、候補のいないレースもあります。<br>
 <b>★＝本命候補</b>（6番人気以下）、<b>☆＝準候補</b>（★より数が多く、回収率はやや控えめ）。手堅く買うなら★だけ、数を打つなら☆までがおすすめです。<br>
     ★・☆は各レースの<b>発走5分前に確定</b>し、そのあとは変更しません。確定前は、今のオッズでの<b>暫定の候補</b>と、馬体重の発表を待っている<b>体重待ち</b>の馬も表示します（成績に数えるのは確定した★・☆だけです）。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
-    買い目は★・☆の単勝100円。★★は特におすすめの馬です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
+    買い目は★・☆の単勝100円。<b>★★は一番自信のある馬</b>（7番人気以下・30倍未満で特に評価の高い馬）で、<b>★★だけ200円と厚めに買う</b>と、過去の検証では全体の回収率が少し上がりました（★★も100円の場合 平均105% → 200円にすると平均107%）。★を厚くしても回収率は上がらなかったので、厚めにするのは★★だけがおすすめです。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
   </div>
   <div class="rule">
     <b>当たり方の目安</b><br>
@@ -146,7 +146,7 @@ async function render(){
       else{ np+=f.picks.length;
         body=f.picks.map(p=>{const y=res?pay(res.tan,[p.num]):null; const in3=res&&res.top.includes(p.num);
           return `<span class="chip pick${in3?' hit':''}"><span class="mk">${p.strong?'★★':(p.tier==='sub'?'☆':'★')}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${res?(y?`<span class="why" style="color:var(--hit)">1着 単勝${y.toLocaleString()}円</span>`:`<span class="why">${in3?'3着内':'着外'}</span>`):''}</span>`}).join('')+
-          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.map(p=>(p.tier==='sub'?'☆':'★')+p.num).join('・')} 各100円</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
+          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.map(p=>(p.strong?'★★'+p.num+'（200円）':(p.tier==='sub'?'☆':'★')+p.num)).join('・')} ${f.picks.some(p=>p.strong)?'ほか各100円':'各100円'}</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
       const rs=res?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
       rh+=`<div class="race${res?' done':''}${f&&f.picks&&f.picks.length?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="chips">${body}</div>${rs}</div></div>`;
     }
