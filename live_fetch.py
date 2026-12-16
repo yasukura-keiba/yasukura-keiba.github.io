@@ -14,13 +14,16 @@ def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (yasukura-keiba live fetch)'}), timeout=30).read().decode('utf-8', 'ignore')
 n = 0
 for x in R['races']:
-    hh, mm = map(int, x['post'].split(':')); pt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    mins = (pt - datetime.datetime.now(JST)).total_seconds() / 60
     o = out.setdefault(x['v'], {}).setdefault(str(x['r']), {'post': x['post']})
+    post = o.get('post') or x['post']  # 12/16〜 当日の発走時刻（出馬表ページから取り直す。遅延・繰り上げに追従）
+    hh, mm = map(int, post.split(':')); pt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    mins = (pt - datetime.datetime.now(JST)).total_seconds() / 60
     if mins < -3 and o.get('pre'): continue
     if not full and not (-3 <= mins <= 50): continue
     try: s = get(f"https://nar.netkeiba.com/race/shutuba.html?race_id={x['rid']}")
     except Exception as e: print('err', x['rid'], e); continue
+    pm = re.search(r'RaceData01">\s*(\d{1,2}):(\d{2})発走', s)
+    if pm: post = f'{int(pm.group(1)):02d}:{pm.group(2)}'; o['post'] = post
     hs = {}
     for t in re.findall(r'<tr class="HorseList[^"]*"[^>]*>(.*?)</tr>', s, re.S):
         um = re.search(r'class="Umaban\d*"[^>]*>\s*(\d+)', t)
@@ -31,7 +34,7 @@ for x in R['races']:
         hs[um.group(1)] = [float(od.group(1)) if od else None, int(pp.group(1)) if pp else None, int(w.group(1)) if w else None, int(w.group(2)) if w else None, 1 if ('取消' in t or '除外' in t) else 0]
     t_ = datetime.datetime.now(JST).strftime('%H:%M:%S'); snap = {'t': t_, 'hs': hs}
     o['latest'] = snap
-    if t_[:5] < x['post']: o['pre'] = snap
+    if t_[:5] < post: o['pre'] = snap
     # どの時点で決めて買うのが良いかを比べるため、発走10分前・5分前の取得も残す（12/10）
     if 5 < mins <= 10 and 'm10' not in o: o['m10'] = snap
     if 1 < mins <= 5 and 'm5' not in o: o['m5'] = snap
