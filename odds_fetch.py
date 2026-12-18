@@ -45,6 +45,8 @@ def main():
         else:
             try:
                 s = get(f'https://race.netkeiba.com/race/shutuba.html?race_id={rid}')
+                cm = re.search(r'馬場:\s*(良|稍|重|不)', s)  # 12/18 Overlay 中央用に馬場状態も残す
+                if cm: out.setdefault('cond', {}).setdefault(v, {})[rno] = cm.group(1)
                 for tr in re.findall(r'<tr class="HorseList[^"]*"[^>]*>(.*?)</tr>', s, re.S):
                     um = re.search(r'<td class="Umaban\d*[^"]*"[^>]*>\s*(\d+)', tr)
                     w = re.search(r'<td class="Weight">\s*(\d+)\s*<small>\(([^)]*)\)', tr)
@@ -53,6 +55,8 @@ def main():
             except Exception as e:
                 print('weight fail', rid, e)
         if not r and prev: r = prev
+        oc = old.get('cond', {}).get(v, {}).get(rno)
+        if oc and not out.get('cond', {}).get(v, {}).get(rno): out.setdefault('cond', {}).setdefault(v, {})[rno] = oc
         ods = sorted([(x[0], k) for k, x in r.items() if x[0]])
         for i, (_, k) in enumerate(ods): r[k][1] = i + 1
         out['races'].setdefault(v, {})[rno] = r
