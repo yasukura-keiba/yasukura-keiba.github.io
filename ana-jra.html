@@ -86,14 +86,15 @@ footer{font-size:.78rem;color:var(--sub)}
     <div class="home"><span id="dsel"></span>　<a class="home" href="index.html">← 安倉の全レース予想へ</a></div>
   </header>
   <div class="rule">
-    「Overlay AI -中央ver.-」は、安倉の独自モデルが選ぶ<b>中央競馬の人気薄の単勝候補（★）</b>です。芝とダートは条件がまったく違うので、<b>芝とダートで別々のモデル</b>を使っています。候補のいないレースもあります。<br>
-    ★は各レースの<b>発走5分前ごろに確定</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
-    買い目は★の単勝100円です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
+    「Overlay AI -中央ver.-」は、安倉の独自モデルが選ぶ<b>中央競馬の人気薄の単勝候補</b>です。芝とダートは条件がまったく違うので、<b>芝とダートで別々のモデル</b>を使っています。候補のいないレースもあります。<br>
+    <b>★★＝一番自信のある馬</b>（ダートのみ）、<b>★＝本命候補</b>、<b>☆＝準候補</b>（★より数が多く、当たりの期待はやや下がります）。<br>
+    ★★・★・☆は各レースの<b>発走5分前ごろに確定</b>し、そのあとは変更しません。<b>外れも含めて、すべての結果をこのページに残します。</b><br>
+    買い目は★・☆の単勝100円、★★は200円です。<br>現在<b>β版</b>です。実戦の結果を見ながら改良していきます。馬券の購入はご自身の判断でお願いします。
   </div>
   <div class="rule">
     <b>当たり方の目安</b><br>
     候補はおもに<b>単勝10〜100倍</b>の人気薄なので、勝つのは<b>およそ18頭に1頭（勝率5%前後）</b>です。その代わり、1回の当たりが大きくなります。<br>
-    1日（3場）に★を5〜6頭前後選ぶ日が多く、<b>何週も当たりが出ないこともあります。</b><br>
+    1日（3場）に★★・★・☆あわせて10頭前後を選ぶ日が多く、<b>何週も当たりが出ないこともあります。</b><br>
     1日や1週間の結果では良し悪しが分からないので、<b>長い期間の通算成績</b>で見てください。過去の成績は今後の結果を約束するものではありません。
   </div>
   <section class="rule" id="rec"><b>通算成績</b>（単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
@@ -117,8 +118,8 @@ async function renderRecord(){
     const t=tally(P,R); rows.push([d,t]); for(const k of ['n','win','c','r','sn','sc','sr'])T[k]+=t[k];}catch(e){} }
   const pc=t=>t.c?Math.round(t.r/t.c*100)+'%':'—';
   const pc2=t=>t.sc?Math.round(t.sr/t.sc*100)+'%':'—';
-  const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td></tr>`;
-  $('#rectab').innerHTML=`<table><tr><th>日付</th><th>頭数</th><th>1着</th><th>回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
+  const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td><td>${t.sn}</td><td>${pc2(t)}</td><td>${(t.sr-t.sc).toLocaleString()}円</td></tr>`;
+  $('#rectab').innerHTML=`<table><tr><th rowspan="2">日付</th><th colspan="4">★だけ（★★含む）</th><th colspan="3">★＋☆</th></tr><tr><th>頭数</th><th>1着</th><th>回収率</th><th>収支</th><th>頭数</th><th>回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
 }
 async function render(){
   let P; try{P=await getJSON(`pub/ana-jra-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の Overlay AI はまだありません（中央競馬の開催日に、各レースの発走5分前ごろから公開します）。</p>';$('#meta').textContent='';return;}
