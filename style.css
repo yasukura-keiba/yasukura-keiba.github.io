@@ -146,7 +146,7 @@ b.rp{color:var(--red)}table.past tr:has(b.rp) td{font-weight:700}
 .ecard .ename{font-size:14.5px}.ecard .tags{margin:0;display:contents}.ecard .tg{margin:0;padding:0 7px;font-size:11px;line-height:1.6}.ecard .kpop{font-size:11px}
 .jh{padding:5px 10px;font-size:14.5px}.jh small{font-size:10.5px}
 .wk{flex:0 0 26px;height:24px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-table.past .wk{width:22px;height:20px;font-size:12px}.wk.w0{background:var(--tag);color:var(--sub)}.wk.w1{background:#fff;color:#111}.wk.w2{background:#111;color:#fff}.wk.w3{background:#d8262b;color:#fff}.wk.w4{background:#1f5bd1;color:#fff}
+table.past .wk{width:24px;height:22px;font-size:13px}table.past th{white-space:nowrap}.wk.w0{background:var(--tag);color:var(--sub)}.wk.w1{background:#fff;color:#111}.wk.w2{background:#111;color:#fff}.wk.w3{background:#d8262b;color:#fff}.wk.w4{background:#1f5bd1;color:#fff}
 .wk.w5{background:#f5d21f;color:#111}.wk.w6{background:#1d8a3e;color:#fff}.wk.w7{background:#f08a1c;color:#fff}.wk.w8{background:#f28fb2;color:#fff}
 .ecard.g{box-shadow:inset 3px 0 0 #1c5a9c}.ecard.d{box-shadow:inset 3px 0 0 #c9631d}.ecard.k{box-shadow:inset 3px 0 0 #4a4c5e}
 /* 2026-12-08 次のレース */
