@@ -2,7 +2,7 @@
 （GitHub Actions と PC の両方から実行。開催がない日は何もしない。アクセスは2秒間隔）
 2026-12-13〜 netkeiba から（JRA 公式は自動取得を 403 で拒否するようになったため切り替え）
 """
-import re, os, json, time, datetime, urllib.request
+import re, os, json, http.client, time, datetime, urllib.request, urllib.error
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST); DAY = os.environ.get('DAY') or NOW.strftime('%Y%m%d')
@@ -15,8 +15,18 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode('utf-8', 'ignore')
 
 
+def get_retry(url, waits=(20, 60)):
+    """一時的な失敗（接続エラー・5xx）だけ、間をあけて2回まで取り直す。403 などの拒否（4xx）は取り直さない"""
+    for w in (*waits, None):
+        try:
+            return get(url)
+        except (OSError, http.client.HTTPException) as e:
+            if w is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500): raise
+            print('retry', w, repr(e)); time.sleep(w)
+
+
 def main():
-    lst = get(f'https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={DAY}')
+    lst = get_retry(f'https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={DAY}')
     ids = sorted(set(re.findall(r'race_id=(\d{12})', lst)))
     ids = [i for i in ids if i[4:6] in VENUE]
     if not ids:
