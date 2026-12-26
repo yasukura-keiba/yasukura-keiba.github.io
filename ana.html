@@ -98,7 +98,7 @@ footer{font-size:.78rem;color:var(--sub)}
     1日に★・☆あわせて10頭前後を選ぶ日が多く、当たりは数日に1回のペースです。<b>10日以上当たりが出ないこともあります。</b><br>
     1日や1週間の結果では良し悪しが分からないので、<b>1か月以上の通算成績</b>で見てください。過去の成績は今後の結果を約束するものではありません。
   </div>
-  <section class="rule" id="rec"><b>通算成績</b>（単勝を100円ずつ買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
+  <section class="rule" id="rec"><b>通算成績</b>（単勝を★・☆は100円、★★は200円で買った場合）<div id="rectab" style="overflow-x:auto">読み込み中…</div></section>
   <div class="cols" id="cols"></div>
   <footer>★の発表時刻とその時点のオッズも残しています。オッズは発表後も締切まで動くため、払戻しは確定オッズです。</footer>
 </div>
@@ -111,7 +111,7 @@ async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-stor
 const pay=(arr,cb)=>{for(const [k,y] of arr||[]){if(JSON.stringify(k)===JSON.stringify(cb))return y}return 0};
 function tally(P,R){const t={n:0,win:0,c:0,r:0,sn:0,sc:0,sr:0,done:0,all:(P.races_all||[]).length};
   for(const x of Object.values(P.races||{})){const res=((R.races||{})[x.v]||{})[String(x.r)]; if(!res)continue; t.done++;
-    for(const p of x.picks){if(p.scr)continue; const y=pay(res.tan,[p.num]); t.sn++;t.sc+=100;t.sr+=y; if((p.tier||'star')==='star'){t.n++;t.c+=100;t.r+=y;if(y)t.win++;}}}
+    for(const p of x.picks){if(p.scr)continue; const u=p.strong?2:1, y=pay(res.tan,[p.num])*u; t.sn++;t.sc+=100*u;t.sr+=y; if((p.tier||'star')==='star'){t.n++;t.c+=100*u;t.r+=y;if(y)t.win++;}}}
   return t;}
 async function renderRecord(){
   const idx=await getJSON('pub/index.json').catch(()=>({days:[DAY]})); const rows=[]; const T={n:0,win:0,c:0,r:0,sn:0,sc:0,sr:0};
