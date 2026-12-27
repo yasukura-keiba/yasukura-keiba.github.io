@@ -12,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS 1p",syst
 h1{font-size:1.7rem;font-weight:800;line-height:1.3;margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}h1 .ovt{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}h1 small{font-size:.9rem;font-weight:700;color:var(--sub)}
 .meta{color:var(--sub);font-size:.85rem;margin-top:2px}
 .sw{display:grid;grid-template-columns:1fr 1fr;max-width:340px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 0}.sw a{text-align:center;text-decoration:none;padding:8px 0;font-weight:700;color:var(--sub)}.sw a.on{background:var(--ink);color:var(--bg)}
+.lead{margin:16px 0 0;font-size:.94rem;max-width:46em}
 .notice{border-left:4px solid #e0a030;background:#241c0a;color:#ffe3b0;padding:10px 14px;margin-top:16px;font-size:.9rem}
 h2.sec{font-size:1.12rem;font-weight:800;margin:30px 0 10px}
 .next{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -31,6 +32,7 @@ h2.sec{font-size:1.12rem;font-weight:800;margin:30px 0 10px}
 .none,.wait2,.res{font-size:.84rem;color:var(--sub)}.res .w{color:var(--ink);font-weight:700}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel)}.nums div{padding:12px 8px;text-align:center;border-left:1px solid var(--line)}.nums div:first-child{border-left:0}.nums b{display:block;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.4}.nums span{font-size:.78rem;color:var(--sub)}
 .cap{font-size:.84rem;color:var(--sub);margin:8px 0 0}
+.em{color:var(--ink)}
 .more{border-top:1px solid var(--line);margin-top:14px}.more>summary{padding:12px 0;font-weight:700;cursor:pointer}.more .in{padding-bottom:14px;font-size:.92rem}.more p{margin:0 0 10px}
 .tb{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:540px}th,td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--sub);font-weight:500;text-align:center}td:first-child{text-align:left}tr.tot td{font-weight:800}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}dt{font-weight:800}dd{margin:0}
@@ -41,20 +43,21 @@ summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var
 <h1 class="gbmh"><span class="ovt">Overlay AI</span><small>-中央ver.-　β版・無料公開</small></h1>
 <div class="meta" id="meta"></div>
 <nav class="sw" aria-label="地方と中央の切り替え"><a href="ana.html">地方</a><a href="ana-jra.html" class="on" aria-current="page">中央</a></nav>
+<p class="lead"><b>回収率重視のAIです。</b>当たる回数は少なめで、外れが続くこともありますが、配当で回収率をねらいます。当てることを優先した予想は<a href="index.html">全レース予想</a>をご覧ください。</p>
 <div class="notice" id="notice" role="status" hidden></div>
 <section id="nextsec" hidden><h2 class="sec">次のレース</h2><div class="next" id="next"></div></section>
 <h2 class="sec" id="listh">全レース</h2>
 <div class="bar"><div class="jump" id="jump"></div><div class="days" id="dsel"></div></div>
 <div class="cols" id="cols"><p class="none">読み込み中…</p></div>
 <h2 class="sec">これまでの成績</h2>
-<div class="nums" id="nums"></div><p class="cap" id="cap"></p>
+<div class="nums" id="nums"></div><p class="cap"><b class="em">これは通算の成績で、今後の的中や回収率を保証する数字ではありません。</b></p><p class="cap" id="cap"></p>
 <details class="more"><summary>日ごとの成績を見る</summary><div class="in tb" id="rectab"></div></details>
-<details class="more" style="margin-top:0"><summary>Overlay AI の見方</summary><div class="in"><p>安倉の独自モデルが、人気薄の中から単勝の候補を選びます。芝とダートは条件が違うので、別々のモデルを使っています。全レース予想は当てることを優先し、Overlay AI は回収率をねらいます（<a href="about.html#two">違いはこちら</a>）。</p>
-<dl><dt>★★</dt><dd>一番自信のある馬。ダートのみ（単勝200円）</dd><dt>★</dt><dd>本命候補（単勝100円）</dd><dt>☆</dt><dd>準候補。★より数が多い（単勝100円）</dd></dl>
+<details class="more" style="margin-top:0"><summary>Overlay AI の見方</summary><div class="in"><p>安倉の独自モデルが、人気薄の中から単勝の候補を選びます。芝とダートは条件が違うので、別々のモデルを使っています。全レース予想との<a href="about.html#two">違いはこちら</a>。</p>
+<dl><dt>★★</dt><dd>★の中で評価が特に高い候補。ダートのみ（単勝200円）</dd><dt>★</dt><dd>本命候補（単勝100円）</dd><dt>☆</dt><dd>準候補。★より数が多い（単勝100円）</dd></dl>
 <p><b>発走5分前ごろに確定</b>し、そのあとは変えません。点線の枠は確定前の「暫定」です。成績に数えるのは確定した馬だけです。</p>
 <p>勝つのは<b>およそ18頭に1頭</b>が目安です。<b>何週も当たりが出ないこともあります。</b>長い期間の通算で見てください。</p>
 <p>不具合で判定できなかったレースは「判定なし」と表示し、後から候補を足しません。</p></div></details>
-<p class="cap">過去の成績は今後の結果を約束するものではありません。馬券の購入はご自身の判断でお願いします。</p>
+<p class="cap">馬券の購入はご自身の判断でお願いします。</p>
 </div><script>
 const C={"index": "pub/index-jra.json", "pub": "pub/ana-jra-", "res": "results/", "empty": "この日の Overlay AI はまだありません。中央競馬の開催日に公開します。"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
