@@ -144,7 +144,7 @@ async function render(){
           ? `<span class="chip wait"><span class="mk">${p.tier==='sub'?'☆':'★'}?</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気</span><span class="why">体重待ち</span></span>`
           : `<span class="chip prov"><span class="mk">${p.tier==='sub'?'☆':'★'}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気</span><span class="why">暫定</span></span>`).join('')+
           `<span class="wait2">${esc(pv.t.slice(0,5))}時点・${fixAt}（発走5分前）に確定</span>`;}
-      else if(!f) body=`<span class="wait2">${today&&mins>5?(pv?`今のところ候補なし（${esc(pv.t.slice(0,5))}時点）・${fixAt}に確定`:`候補は${fixAt}（発走5分前）に確定。オッズが入りしだい暫定の候補を表示`):'判定待ち'}</span>`;
+      else if(!f) body=`<span class="wait2">${today&&mins>5?(pv?`今のところ候補なし（${esc(pv.t.slice(0,5))}時点）・${fixAt}に確定`:`候補は${fixAt}（発走5分前）に確定。暫定の候補は発走50分前ごろから表示`):'判定待ち'}</span>`;
       else if(f.status!=='確定') body='<span class="none">判定なし</span>';
       else if(!f.picks.length) body=`<span class="none">候補なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
       else{ np+=f.picks.length;
