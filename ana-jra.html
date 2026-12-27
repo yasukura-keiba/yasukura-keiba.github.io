@@ -48,7 +48,10 @@ h1{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
 .chip.pick .mk{color:var(--pick);font-weight:800}
 .chip.wait{background:var(--waitbg);border-color:transparent}
 .chip .why{font-size:.72rem;color:var(--sub)}
-.chip.hit{outline:2px solid var(--hit)}
+/* 12/27 1着＝金の塗り、2・3着＝細い緑の線だけ（見分けられるように） */
+.chip.pick.win1{background:#3a2c08;border-color:#f0c14b;box-shadow:0 0 0 1px #f0c14b;font-weight:700}.chip.pick.win1 .mk{color:#ffd566}.chip.pick.win1 .o{color:#d9c48a}
+.chip.pick.in3{border-color:var(--hit)}
+.chip{flex-wrap:wrap;white-space:nowrap;row-gap:2px}.chip .bd{font-size:.72rem;font-weight:800;border-radius:4px;padding:1px 6px;white-space:nowrap}.win1 .bd{background:#f0c14b;color:#1a1200}.in3 .bd{border:1px solid var(--hit);color:var(--hit)}
 .none{font-size:.8rem;color:var(--miss)}
 .res{font-size:.78rem;color:var(--sub)}
 .res .w{color:var(--hit);font-weight:700}
@@ -145,9 +148,9 @@ async function render(){
       else if(f.status!=='確定') body='<span class="none">判定なし</span>';
       else if(!f.picks.length) body=`<span class="none">候補なし</span> <span class="wait2">（${esc(f.fixed_at.slice(0,5))} 判定）</span>`;
       else{ np+=f.picks.length;
-        body=f.picks.map(p=>{const y=res?pay(res.tan,[p.num]):null; const in3=res&&res.top.includes(p.num);
-          return `<span class="chip pick${in3?' hit':''}"><span class="mk">${p.strong?'★★':(p.tier==='sub'?'☆':'★')}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${p.scr?`<span class="why">取消（返還）</span>`:res?(y?`<span class="why" style="color:var(--hit)">1着 単勝${y.toLocaleString()}円</span>`:`<span class="why">${in3?'3着内':'着外'}</span>`):''}</span>`}).join('')+
-          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.filter(p=>!p.scr).map(p=>(p.strong?'★★'+p.num+'（200円）':(p.tier==='sub'?'☆':'★')+p.num)).join('・')} ${f.picks.some(p=>p.strong)?'ほか各100円':'各100円'}</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
+        body=f.picks.map(p=>{const y=res?pay(res.tan,[p.num]):null; const ps=res?res.top.indexOf(p.num):-1, in3=ps>=0;
+          return `<span class="chip pick${y?' win1':in3?' in3':''}"><span class="mk">${p.strong?'★★':(p.tier==='sub'?'☆':'★')}</span><span class="n">${p.num}</span>${esc(p.name)}<span class="o">${p.odds}倍 ${p.pop}人気（${esc(f.odds_at.slice(0,5))}）</span>${p.scr?`<span class="why">取消（返還）</span>`:res?(y?`<span class="bd">🥇1着 単勝${y.toLocaleString()}円</span>`:in3?`<span class="bd">${ps>0?ps+1+'着':'3着内'}</span>`:`<span class="why">着外</span>`):''}</span>`}).join('')+
+          `<div class="bets"><div><span class="k">買い目</span>単勝 ${f.picks.filter(p=>!p.scr).map(p=>(p.strong?'★★'+p.num+'（200円）':(p.tier==='sub'?'☆':'★')+p.num)).join('・')} ${f.picks.some(p=>p.strong)?(f.picks.some(p=>!p.strong&&!p.scr)?'ほか各100円':''):'各100円'}</div></div><span class="wait2">${esc(f.fixed_at.slice(0,5))} に発表</span>`;}
       const rs=res?`<div class="res">結果 <span class="w">${res.top.join('-')}</span>${res.tan&&res.tan[0]?` 単勝${res.tan[0][1]}円`:''}</div>`:'';
       rh+=`<div class="race${res?' done':''}${f&&f.picks&&f.picks.length?' haspick':''}"><div class="rn">${x.r}R<small>${esc(x.post)}</small></div><div class="body"><div class="chips">${body}</div>${rs}</div></div>`;
     }
