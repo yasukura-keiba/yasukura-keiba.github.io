@@ -123,7 +123,7 @@ async function renderRecord(){
   const pc=t=>t.c?Math.round(t.r/t.c*100)+'%':'—';
   const pc2=t=>t.sc?Math.round(t.sr/t.sc*100)+'%':'—';
   const tr=(lab,t,cl='')=>`<tr${cl}><td>${lab}</td><td>${t.n}</td><td>${t.win}</td><td>${pc(t)}</td><td>${(t.r-t.c).toLocaleString()}円</td><td>${t.sn}</td><td>${pc2(t)}</td><td>${(t.sr-t.sc).toLocaleString()}円</td></tr>`;
-  $('#rectab').innerHTML=`<table><tr><th rowspan="2">日付</th><th colspan="4">★だけ</th><th colspan="3">★＋☆</th></tr><tr><th>頭数</th><th>1着</th><th>回収率</th><th>収支</th><th>頭数</th><th>回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
+  $('#rectab').innerHTML=`<table><tr><th rowspan="2">日付</th><th colspan="4">★だけ</th><th colspan="3">★＋☆</th></tr><tr><th>頭数</th><th>1着</th><th>回収率</th><th>収支</th><th>頭数</th><th>回収率</th><th>収支</th></tr>`+rows.map(([d,t])=>tr(`${+d.slice(4,6)}/${+d.slice(6)}${t.done<t.all&&d===ymd(jst())?'（途中）':''}`,t)).join('')+tr('通算',T,' class="tot"')+'</table>';
 }
 async function render(){
   let P; try{P=await getJSON(`pub/ana-${DAY}.json`);}catch(e){$('#cols').innerHTML='<p class="none">この日の Overlay AI はまだありません（地方競馬の開催日の朝10時から公開します）。</p>';$('#meta').textContent='';return;}
